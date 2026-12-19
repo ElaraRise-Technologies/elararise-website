@@ -80,11 +80,11 @@
     const base = apiBase(lookup);
 
     if (!base) {
+      lookup.hidden = true;
       closed.hidden = false;
       return;
     }
 
-    lookup.hidden = false;
     const note = lookup.querySelector(".form-note");
     const payNote = summary.querySelector(".form-note");
     const payBtn = summary.querySelector('[data-action="pay"]');
@@ -123,7 +123,7 @@
         payNote.textContent = "";
         lookup.hidden = true;
         summary.hidden = false;
-        summary.querySelector("h2").focus();
+        summary.querySelector("h3").focus?.();
       } catch (e) {
         say(note, "err", e.code);
       } finally {
@@ -134,7 +134,6 @@
     summary.querySelector('[data-action="back"]').addEventListener("click", () => {
       summary.hidden = true;
       lookup.hidden = false;
-      lookup.elements.quoteNumber.focus();
       note.textContent = "";
     });
 

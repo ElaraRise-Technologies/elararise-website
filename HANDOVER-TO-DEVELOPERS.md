@@ -1,6 +1,6 @@
 # ElaraRise website: handover to developers
 
-Version 2.6 uses a simpler layout and clearer product, company and contact copy. The main address is `elararise.in`. The About page includes the company history, operating principles and a text-only team directory. POS, Payments, Vision AI and Documents are marked "Launching 2027" with a pilot list; ElaraRise Online is "Coming 2028". Remove those labels in `website-source/pages/` when each product goes live, and raise the version. Plain HTML, CSS and JavaScript. The interim host is GitHub Pages. The build also includes routing and header configuration for Azure Static Web Apps.
+Version 2.5, built 19 December 2026 (2.2 plus a "Pay a quote" page, below; main address `elararise.in`; About page without team photos, with the story and operating principles). POS, Payments, Vision AI and Documents are marked "Launching 2027" with a pilot list; ElaraRise Online is "Coming 2028". Remove those labels in `website-source/pages/` when each product goes live, and raise the version. Plain HTML, CSS and JavaScript with no server code, hosted on Azure Static Web Apps (Free plan).
 
 ## What you are getting
 
@@ -29,6 +29,7 @@ Until the Azure Static Web App exists, `.github/workflows/pages.yml` publishes `
 - [ ] `/anything-wrong` shows the ElaraRise 404 page with status 404.
 - [ ] https://securityheaders.com gives grade A. The headers are in `static/staticwebapp.config.json`.
 - [ ] The browser console shows no Content-Security-Policy errors. This was tested locally with the same policy, and none appeared.
+- [ ] Footer shows "Website version 2.5".
 - [ ] Submit `https://elararise.in/sitemap.xml` in Google Search Console.
 
 ## Must be true before banks or Meta review the site

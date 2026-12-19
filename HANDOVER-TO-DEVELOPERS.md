@@ -29,7 +29,6 @@ Until the Azure Static Web App exists, `.github/workflows/pages.yml` publishes `
 - [ ] `/anything-wrong` shows the ElaraRise 404 page with status 404.
 - [ ] https://securityheaders.com gives grade A. The headers are in `static/staticwebapp.config.json`.
 - [ ] The browser console shows no Content-Security-Policy errors. This was tested locally with the same policy, and none appeared.
-- [ ] Footer shows "Website version 2.5".
 - [ ] Submit `https://elararise.in/sitemap.xml` in Google Search Console.
 
 ## Must be true before banks or Meta review the site

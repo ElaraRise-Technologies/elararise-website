@@ -58,8 +58,8 @@ Copy an existing page file in `pages\`, change its `title:` and `description:` l
 
 - `"paymentsApi": ""` (empty) means online payment is **closed**: `/pay` says "Online payment opens soon" and gives the phone and email.
 - To open it, set `"paymentsApi"` to the backend's address, for example `"https://api.elararise.in/api"`, and build. The build adds that address to the Content-Security-Policy (`connect-src`) for you. It must start with `https://`.
-- The backend must allow `https://www.elararise.in` (CORS) and implement the three calls listed at the top of `static\pay.js`.
-- The payment provider sends the customer back to `https://www.elararise.in/pay/status?order=<reference>`.
+- The backend must allow `https://elararise.in` (CORS) and implement the three calls listed at the top of `static\pay.js`.
+- The payment provider sends the customer back to `https://elararise.in/pay/status?order=<reference>`.
 - Don't name the payment provider on the site until the agreement is signed and they have given written permission.
 
 ## Building on Linux or macOS

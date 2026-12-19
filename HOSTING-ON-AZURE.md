@@ -7,7 +7,7 @@ The folder to upload is `elararise-website`. It is **built** from the `website-s
 - show the site's own "Page not found" page,
 - send the security headers bank and payment-provider reviewers scan for: a Content-Security-Policy, HSTS (HTTPS only), anti-framing, no-sniff, a referrer policy, and a permissions policy that turns off camera, microphone and location.
 
-It also contains `robots.txt` and `sitemap.xml` for Google. Both assume the main address is **https://www.elararise.in**. If you choose `elararise.in` without www, tell me and I'll change them.
+It also contains `robots.txt` and `sitemap.xml` for Google. Both use the main address **https://elararise.in** (without www, decided 19 December 2026); `www.elararise.in` forwards to it.
 
 ---
 
@@ -115,8 +115,8 @@ Do this once the `azurestaticapps.net` address works.
 
 3. When the domain shows **Validated**, point it at the site. Use whichever your registrar supports:
    - an **ALIAS**, **ANAME** or flattened **CNAME** record for `@` → `<random-name>.azurestaticapps.net` (Cloudflare and Azure DNS support this; many Indian registrars don't), **or**
-   - **Domain forwarding** from `elararise.in` to `https://www.elararise.in` (301 permanent).
-4. In **Custom domains**, choose the main address (for example `www.elararise.in`) and click **Set default**.
+   - If your registrar supports neither, ask before changing the main address: `elararise.in` is the main address, so it must point at the site itself, not forward.
+4. In **Custom domains**, choose `elararise.in` and click **Set default**. Azure then redirects `www.elararise.in` to it.
 
 ---
 
@@ -152,7 +152,7 @@ Reviewers compare the website with your documents, so make sure each item matche
 1. In Meta Business Manager, the legal name, address and phone must be exactly as in the footer.
 2. Verify the domain `elararise.in`. Meta gives you a DNS TXT record: add it at your registrar, next to the Azure records.
 3. Use an email address on the domain (for example info@elararise.in), not Gmail, for the business account.
-4. The privacy policy URL to give Meta is `https://www.elararise.in/privacy`. Section 4 already covers WhatsApp opt-in and opt-out.
+4. The privacy policy URL to give Meta is `https://elararise.in/privacy`. Section 4 already covers WhatsApp opt-in and opt-out.
 
 **Before you add anything to the site later:**
 - **Pricing.** The site gives prices on request. Banks registering you as a *technology partner* rarely need a price list. If one asks for a merchant account (to collect your own subscriptions online), you will need a public pricing page first.

@@ -61,6 +61,18 @@ Copy an existing page file in `pages\`, change its `title:` and `description:` l
 - The payment provider sends the customer back to `https://elararise.in/pay/status?order=<reference>`.
 - Don't name the payment provider on the site until the agreement is signed and they have given written permission.
 
+## Preview PhonePe sandbox checkout
+
+Keep `site.json` → `paymentsApi` empty for the public build. Use a separate sandbox output folder and an API configured with PhonePe test credentials and a sandbox database.
+
+```bash
+preview="$(mktemp -d /tmp/elararise-payments-uat.XXXXXX)"
+pwsh -NoProfile -File website-source/build.ps1 -Out "$preview" -SandboxApi http://localhost:5080/api
+pwsh -NoProfile -File serve.ps1 -Root "$preview" -Port 8765
+```
+
+Run these commands from the repository root. For hosted UAT, use the sandbox API’s HTTPS address and publish the preview to a separate HTTPS UAT hostname. Set the API redirect base and CORS origin to that preview hostname. The checkout and return pages show a sandbox notice. The build rejects a sandbox output folder inside the website repository.
+
 ## Building on Linux or macOS
 
 The build needs only PowerShell 7:

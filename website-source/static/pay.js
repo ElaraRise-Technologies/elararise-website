@@ -152,12 +152,16 @@
       payNote.textContent = "Opening the secure payment page\u2026";
       try {
         const r = await call(base, "/website-payments/start", { body: current });
+        if (r.redirectUrl === null && typeof r.merchantOrderId === "string" && ORDER_RE.test(r.merchantOrderId)) {
+          window.location.assign("/pay/status?order=" + encodeURIComponent(r.merchantOrderId));
+          return;
+        }
         let url;
         try { url = new URL(r.redirectUrl); } catch { url = null; }
         if (!url || url.protocol !== "https:" || !PAYPAGE_HOSTS.some((re) => re.test(url.hostname))) {
           throw Object.assign(new Error(), { code: "PAYMENTS_UNAVAILABLE" });
         }
-        window.location.assign(url.href);
+        window.location.assign(r.redirectUrl);
       } catch (e) {
         say(payNote, "err", e.code);
         payBtn.disabled = false;
@@ -211,13 +215,18 @@
           retry.hidden = true;
           return;
         }
+        if (s.state === "REVIEW") {
+          show("pending", "Payment under review", "Contact us with the reference below if you need help. Please do not pay again while we check it.");
+          recheck.hidden = false;
+          return;
+        }
         if (s.state === "FAILED") {
-          show("failed", "The payment did not go through", "If money left your account, it is returned to you automatically. You can try again.");
+          show("failed", "The payment did not go through", "You can try again. If your account was debited, contact us with the payment reference.");
           retry.hidden = false;
           return;
         }
         if (tries < 20) {
-          show("checking", "Confirming your payment\u2026", "This can take up to a minute. Please keep this page open.");
+          show("checking", "Confirming your payment\u2026", "We will keep checking if you leave this page. Save the reference so you can check again later.");
           timer = setTimeout(check, 3000);
         } else {
           show("pending", "Still confirming", "Your bank has not confirmed the payment yet. Check again in a few minutes. Do not pay twice.");

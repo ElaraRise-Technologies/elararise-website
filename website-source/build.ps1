@@ -2,7 +2,10 @@
 # Edit the files in this folder (site.json, team.json, pages\, static\), then run:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1
 # The finished site is written to ..\elararise-website (the folder you upload to Azure).
-param([string]$Out = (Join-Path (Split-Path $PSScriptRoot -Parent) "elararise-website"))
+param(
+  [string]$Out = (Join-Path (Split-Path $PSScriptRoot -Parent) "elararise-website"),
+  [string]$SandboxApi
+)
 
 $ErrorActionPreference = "Stop"
 $src = $PSScriptRoot
@@ -17,6 +20,29 @@ $layout = Read-Utf8 (Join-Path $src "layout.html")
 $today = Get-Date
 $values = @{ year = $today.Year.ToString(); updated = $today.ToString("d MMMM yyyy", [Globalization.CultureInfo]::InvariantCulture) }
 foreach ($p in $site.PSObject.Properties) { $values[$p.Name] = [string]$p.Value }
+
+$values["sandboxNotice"] = ""
+if ($SandboxApi) {
+  $repo = [IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))
+  $Out = [IO.Path]::GetFullPath($Out)
+  $separator = [IO.Path]::DirectorySeparatorChar
+  if ($Out.Equals($repo, [StringComparison]::OrdinalIgnoreCase) -or
+      $Out.StartsWith("$repo$separator", [StringComparison]::OrdinalIgnoreCase)) {
+    throw "PhonePe sandbox output must be outside the website repository. Pass -Out with a temporary directory."
+  }
+
+  $sandboxUri = $null
+  if (-not [Uri]::TryCreate($SandboxApi, [UriKind]::Absolute, [ref]$sandboxUri) -or
+      -not ($sandboxUri.Scheme -eq "https" -or ($sandboxUri.Scheme -eq "http" -and $sandboxUri.IsLoopback)) -or
+      $sandboxUri.UserInfo -or $sandboxUri.Query -or $sandboxUri.Fragment -or
+      $sandboxUri.AbsolutePath.TrimEnd('/') -ne "/api" -or $SandboxApi -match '["<>\s]') {
+    throw "SandboxApi must be a sandbox backend URL ending in /api. Use HTTPS, or HTTP on loopback for local testing."
+  }
+
+  $values["paymentsApi"] = $sandboxUri.GetLeftPart([UriPartial]::Path).TrimEnd('/')
+  $values["sandboxNotice"] = "`n        " + '<p class="lead"><strong>PhonePe sandbox.</strong> Use test quotes and test payment methods only.</p>'
+  [void][IO.Directory]::CreateDirectory($Out)
+}
 
 
 # 1. (Team photos were removed on 19 December 2026: the team section is text only.)
@@ -68,11 +94,11 @@ Write-Utf8 (Join-Path $Out "sitemap.xml") ("<?xml version=""1.0"" encoding=""UTF
 
 # 5. Payments API (site.json "paymentsApi"): let the browser call it, and nothing else.
 #    Empty = online payment is closed and /pay shows "opens soon".
-$api = [string]$site.paymentsApi
+$api = $values["paymentsApi"]
 if ($api) {
   $u = $null
   if (-not [Uri]::TryCreate($api, [UriKind]::Absolute, [ref]$u)) { $problems += "site.json: paymentsApi is not a full address" }
-  elseif (-not ($u.Scheme -eq "https" -or ($u.Scheme -eq "http" -and $u.Host -in @("localhost", "127.0.0.1")))) {
+  elseif (-not ($u.Scheme -eq "https" -or ($u.Scheme -eq "http" -and $u.IsLoopback))) {
     $problems += "site.json: paymentsApi must start with https:// (http is allowed only for localhost testing)"
   } else {
     $origin = $u.GetLeftPart([UriPartial]::Authority)

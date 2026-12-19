@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment status – ElaraRise</title>
+  <meta name="description" content="The result of your ElaraRise payment." />
+  <meta name="theme-color" content="#0C4F3E" />
+  <meta name="robots" content="noindex" />
+<script src="/pay.js" defer></script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,800;1,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="/" class="logo" aria-label="ElaraRise home"><span class="sun" aria-hidden="true"></span><span class="logo-text">ElaraRise</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav" aria-label="Main">
+        <a href="/pos">POS</a><a href="/payments">Payments</a><a href="/vision-ai">Vision AI</a><a href="/documents">Documents</a><a href="/online">Online</a><a href="/about">About</a><a href="/contact">Contact</a>
+        <a href="/contact#demo" class="btn btn-small">Book a demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Payments</p>
+        <h1>Payment status</h1>
+        <p class="lead">We check the result with our payment provider before showing it here.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <div class="card pay-status" id="pay-status" data-api="" data-state="checking" aria-live="polite">
+          <h3 data-field="title">Checking your payment&hellip;</h3>
+          <p data-field="message">This usually takes a few seconds. Please keep this page open.</p>
+          <dl class="facts" data-field="details" hidden>
+            <dt>Quote</dt><dd data-field="quoteNumber"></dd>
+            <dt>Amount</dt><dd data-field="amount"></dd>
+            <dt>Reference</dt><dd data-field="reference"></dd>
+          </dl>
+          <p class="pay-actions">
+            <button type="button" class="btn" data-action="recheck" hidden>Check again</button>
+            <a class="btn" data-action="retry" href="/pay" hidden>Try again</a>
+          </p>
+          <noscript><p>Checking the payment needs JavaScript. Write to <a href="mailto:info@elararise.in?subject=Payment">info@elararise.in</a> with your quote number and we will confirm it.</p></noscript>
+        </div>
+        <p class="small mt">Questions about a payment? <a href="mailto:info@elararise.in?subject=Payment%20help">info@elararise.in</a> &middot; <a href="tel:+918696224499">+91 86962 24499</a>. Keep the reference above when you write to us.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="logo" aria-label="ElaraRise home"><span class="sun" aria-hidden="true"></span><span class="logo-text">ElaraRise</span></a>
+          <p>Billing, payments and a second pair of eyes for shops and restaurants in India and East Africa. Built in Nellore.</p>
+        </div>
+        <nav class="footer-col" aria-label="Products">
+          <h4>Products</h4>
+          <a href="/pos">ElaraRise POS</a><a href="/payments">Payments</a><a href="/vision-ai">Vision AI</a><a href="/documents">Documents</a><a href="/online">ElaraRise Online</a>
+        </nav>
+        <nav class="footer-col" aria-label="Company">
+          <h4>Company</h4>
+          <a href="/about">About us</a><a href="/contact">Contact</a><a href="/payments#partners">For payment partners</a><a href="/pay">Pay a quote</a><a href="/grievance">Grievance redressal</a><a href="/grievance#report">Report a concern</a>
+        </nav>
+        <nav class="footer-col" aria-label="Policies">
+          <h4>Policies</h4>
+          <a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/refund">Cancellation and Refunds</a><a href="/delivery">Delivery Policy</a>
+        </nav>
+      </div>
+      <div class="footer-legal">
+        <p><strong>ElaraRise Technologies Private Limited</strong><span class="sep">|</span>D. No. 26-2-809, Chandra Mouli Nagar 11th Street, Vedayapalem, Nellore, Andhra Pradesh 524004, India</p>
+        <p>CIN U62013AP2026PTC123610<span class="sep">|</span>GSTIN 37AAJCE4471B1ZR<span class="sep">|</span>Udyam UDYAM-AP-08-0109232<span class="sep">|</span>DPIIT-recognised startup</p>
+        <p><a href="tel:+918696224499">+91 86962 24499</a><span class="sep">|</span><a href="mailto:info@elararise.in">info@elararise.in</a><span class="sep">|</span>&copy; 2026 ElaraRise Technologies Private Limited. All rights reserved.<span class="sep">|</span>Website version 2.3, updated 19 December 2026</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/script.js"></script>
+</body>
+</html>

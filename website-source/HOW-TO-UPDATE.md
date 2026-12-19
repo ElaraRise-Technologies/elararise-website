@@ -25,6 +25,7 @@ Make changes **here, in `website-source`**, never in `elararise-website`. `elara
 | Colours, spacing, fonts | `static\styles.css` | |
 | Contact form behaviour | `static\script.js` | |
 | Azure addresses and security headers | `static\staticwebapp.config.json` | |
+| Turn on online payment of quotes (`/pay`) | `site.json` → `"paymentsApi"` | See "Online payment" below |
 
 ### Words in double braces
 
@@ -50,6 +51,24 @@ Make changes **here, in `website-source`**, never in `elararise-website`. `elara
 ### A new page
 
 Copy an existing page file in `pages\`, change its `title:` and `description:` lines and the content, and build. The build adds it to `sitemap.xml` for you. Add a clean address for it in `static\staticwebapp.config.json` (copy one of the `"route"` lines), and a link in `layout.html` if it belongs in the menu or footer.
+
+## Online payment (`/pay`)
+
+`/pay` lets a customer pay a quote or invoice we issued. The browser only talks to the **ElaraRise backend**; the backend holds the payment provider's keys, looks up the exact amount, creates the payment and confirms the result. No key ever goes in these files.
+
+- `"paymentsApi": ""` (empty) means online payment is **closed**: `/pay` says "Online payment opens soon" and gives the phone and email.
+- To open it, set `"paymentsApi"` to the backend's address, for example `"https://api.elararise.in/api"`, and build. The build adds that address to the Content-Security-Policy (`connect-src`) for you. It must start with `https://`.
+- The backend must allow `https://www.elararise.in` (CORS) and implement the three calls listed at the top of `static\pay.js`.
+- The payment provider sends the customer back to `https://www.elararise.in/pay/status?order=<reference>`.
+- Don't name the payment provider on the site until the agreement is signed and they have given written permission.
+
+## Building on Linux or macOS
+
+The build uses Windows GDI+ to crop team photos. Where that is missing, it uses `tools/crop-photo.py` instead (needs Python 3 and `pip install pillow`):
+
+```bash
+pwsh -NoProfile -File ./build.ps1
+```
 
 ## Before every upload
 

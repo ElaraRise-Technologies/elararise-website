@@ -5,9 +5,12 @@ $types = @{ ".html"="text/html; charset=utf-8"; ".css"="text/css; charset=utf-8"
 $rootFull = [IO.Path]::GetFullPath($Root)
 # Send the same security headers Azure will (from staticwebapp.config.json), minus the HTTPS-only ones.
 $headers = @{}
+$rewrites = @{}
 $cfgPath = Join-Path $rootFull "staticwebapp.config.json"
 if (Test-Path $cfgPath) {
   $cfg = [IO.File]::ReadAllText($cfgPath) | ConvertFrom-Json
+  # Same "route" -> "rewrite" mapping Azure applies, e.g. /pay/status -> /pay-status.html
+  foreach ($r in $cfg.routes) { if ($r.rewrite -and $r.route -notmatch '\*') { $rewrites[$r.route] = $r.rewrite.TrimStart('/') } }
   foreach ($h in $cfg.globalHeaders.PSObject.Properties) {
     if ($h.Name -eq "Strict-Transport-Security") { continue }
     $headers[$h.Name] = ($h.Value -replace ';\s*upgrade-insecure-requests', '')
@@ -29,6 +32,8 @@ while ($listener.IsListening) {
   $ctx = $listener.GetContext()
   try {
     $rel = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath.TrimStart('/'))
+    $routeKey = "/" + $rel.TrimEnd('/')
+    if ($rewrites.ContainsKey($routeKey)) { $rel = $rewrites[$routeKey] }
     if ($rel -eq "" -or $rel.EndsWith("/")) { $rel = $rel + "index.html" }
     $candidates = @($rel, "$rel.html")
     $found = $null

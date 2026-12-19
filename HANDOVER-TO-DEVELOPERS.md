@@ -1,6 +1,6 @@
 # ElaraRise website: handover to developers
 
-Version 2.2, built 19 December 2026. POS, Payments, Vision AI and Documents are marked "Launching 2027" with a pilot list; ElaraRise Online is "Coming 2028". Remove those labels in `website-source/pages/` when each product goes live, and raise the version. Plain HTML, CSS and JavaScript with no server code, hosted on Azure Static Web Apps (Free plan).
+Version 2.3, built 19 December 2026 (2.2 plus a "Pay a quote" page, below). POS, Payments, Vision AI and Documents are marked "Launching 2027" with a pilot list; ElaraRise Online is "Coming 2028". Remove those labels in `website-source/pages/` when each product goes live, and raise the version. Plain HTML, CSS and JavaScript with no server code, hosted on Azure Static Web Apps (Free plan).
 
 ## What you are getting
 
@@ -21,11 +21,11 @@ Version 2.2, built 19 December 2026. POS, Payments, Vision AI and Documents are 
 
 ## Check after it's live
 
-- [ ] All 13 addresses return 200: `/`, `/pos`, `/payments`, `/vision-ai`, `/documents`, `/online`, `/about`, `/contact`, `/privacy`, `/terms`, `/refund`, `/delivery`, `/grievance`.
+- [ ] All 15 addresses return 200: `/`, `/pos`, `/payments`, `/vision-ai`, `/documents`, `/online`, `/about`, `/contact`, `/privacy`, `/terms`, `/refund`, `/delivery`, `/grievance`, `/pay`, `/pay/status`.
 - [ ] `/anything-wrong` shows the ElaraRise 404 page with status 404.
 - [ ] https://securityheaders.com gives grade A. The headers are in `static/staticwebapp.config.json`.
 - [ ] The browser console shows no Content-Security-Policy errors. This was tested locally with the same policy, and none appeared.
-- [ ] Footer shows "Website version 2.2".
+- [ ] Footer shows "Website version 2.3".
 - [ ] Submit `https://www.elararise.in/sitemap.xml` in Google Search Console.
 
 ## Must be true before banks or Meta review the site
@@ -35,6 +35,10 @@ Version 2.2, built 19 December 2026. POS, Payments, Vision AI and Documents are 
 - [ ] The Privacy Policy says customer data is **stored in India**. Confirm that the Azure region for the products (not this website) is an India region, or tell us to change the sentence.
 - [ ] No bank or payment-provider names or logos are added until there is a signed agreement and written permission.
 - [ ] Analytics, Meta Pixel and Google tags: none. If any are added later, update Privacy section 11 and the CSP first, and add a consent banner.
+
+## Pay a quote (`/pay`)
+
+Customers pay a quote or invoice we issued, by UPI, card or net banking. The site stays static: `/pay` calls the ElaraRise backend (`site.json` → `"paymentsApi"`), which keeps the payment keys, checks the amount and confirms the result. While `"paymentsApi"` is empty the page says "Online payment opens soon". See `website-source/HOW-TO-UPDATE.md` → "Online payment".
 
 ## Rules for future changes
 

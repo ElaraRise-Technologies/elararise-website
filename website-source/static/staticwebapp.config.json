@@ -12,6 +12,8 @@
     { "route": "/refund", "rewrite": "/refund.html" },
     { "route": "/delivery", "rewrite": "/delivery.html" },
     { "route": "/grievance", "rewrite": "/grievance.html" },
+    { "route": "/pay", "rewrite": "/pay.html" },
+    { "route": "/pay/status", "rewrite": "/pay-status.html", "headers": { "cache-control": "no-store" } },
     { "route": "/images/*", "headers": { "cache-control": "public, max-age=604800" } }
   ],
   "responseOverrides": {

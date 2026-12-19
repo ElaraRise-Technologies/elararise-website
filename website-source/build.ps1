@@ -21,11 +21,24 @@ foreach ($p in $site.PSObject.Properties) { $values[$p.Name] = [string]$p.Value 
 New-Item -ItemType Directory -Force (Join-Path $Out "images\team") | Out-Null
 
 # 1. Team photos: same square head-and-shoulders crop for everyone.
-Add-Type -AssemblyName System.Drawing
-$codec = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq "image/jpeg" }
-$ep = New-Object Drawing.Imaging.EncoderParameters 1
-$ep.Param[0] = New-Object Drawing.Imaging.EncoderParameter ([Drawing.Imaging.Encoder]::Quality), ([long]88)
+#    Windows uses GDI+ (System.Drawing). Elsewhere (Linux, macOS) GDI+ is missing,
+#    so tools\crop-photo.py does the same crop with Python and Pillow.
+$useGdi = $true
+try {
+  Add-Type -AssemblyName System.Drawing
+  $codec = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq "image/jpeg" }
+  $ep = New-Object Drawing.Imaging.EncoderParameters 1
+  $ep.Param[0] = New-Object Drawing.Imaging.EncoderParameter ([Drawing.Imaging.Encoder]::Quality), ([long]88)
+} catch { $useGdi = $false; "photos  GDI+ not available, using tools/crop-photo.py" }
+$python = if (Get-Command python3 -ErrorAction SilentlyContinue) { "python3" } else { "python" }
 function New-TeamPhoto($person) {
+  if (-not $useGdi) {
+    $cropArgs = @((Join-Path $src "tools/crop-photo.py"), (Join-Path $src "photos/$($person.photo)"), (Join-Path $Out "images/team/$($person.photo)"))
+    if ($person.face -and $person.face.Count -eq 3) { $cropArgs += $person.face | ForEach-Object { [string]$_ } }
+    & $python @cropArgs
+    if ($LASTEXITCODE -ne 0) { throw "Photo crop failed for $($person.photo). Install Pillow: pip install pillow" }
+    return
+  }
   $img = [Drawing.Image]::FromFile((Join-Path $src "photos\$($person.photo)"))
   try {
     if ($person.face -and $person.face.Count -eq 3) { $cx, $ey, $fw = $person.face }
@@ -78,7 +91,7 @@ foreach ($f in Get-ChildItem (Join-Path $src "pages") -Filter *.html) {
   $page = Set-Values $page
   foreach ($m in [regex]::Matches($page, '\{\{\w+\}\}')) { $problems += "$($f.Name): unknown $($m.Value)" }
   Write-Utf8 (Join-Path $Out $f.Name) $page
-  if ($f.BaseName -ne "404") {
+  if ($f.BaseName -ne "404" -and $meta["sitemap"] -ne "no") {
     $path = if ($f.BaseName -eq "index") { "/" } else { "/$($f.BaseName)" }
     $urls += "  <url><loc>$($site.siteUrl)$path</loc><lastmod>$($f.LastWriteTime.ToString('yyyy-MM-dd'))</lastmod></url>"
   }
@@ -88,6 +101,27 @@ foreach ($f in Get-ChildItem (Join-Path $src "pages") -Filter *.html) {
 # 4. Static files and sitemap.
 Copy-Item (Join-Path $src "static\*") $Out -Recurse -Force
 Write-Utf8 (Join-Path $Out "sitemap.xml") ("<?xml version=""1.0"" encoding=""UTF-8""?>`n<urlset xmlns=""http://www.sitemaps.org/schemas/sitemap/0.9"">`n" + ($urls -join "`n") + "`n</urlset>`n")
+
+# 5. Payments API (site.json "paymentsApi"): let the browser call it, and nothing else.
+#    Empty = online payment is closed and /pay shows "opens soon".
+$api = [string]$site.paymentsApi
+if ($api) {
+  $u = $null
+  if (-not [Uri]::TryCreate($api, [UriKind]::Absolute, [ref]$u)) { $problems += "site.json: paymentsApi is not a full address" }
+  elseif (-not ($u.Scheme -eq "https" -or ($u.Scheme -eq "http" -and $u.Host -in @("localhost", "127.0.0.1")))) {
+    $problems += "site.json: paymentsApi must start with https:// (http is allowed only for localhost testing)"
+  } else {
+    $origin = $u.GetLeftPart([UriPartial]::Authority)
+    $cfgOut = Join-Path $Out "staticwebapp.config.json"
+    $cfgText = Read-Utf8 $cfgOut
+    if (-not $cfgText.Contains("connect-src 'self';")) { $problems += "staticwebapp.config.json: expected connect-src 'self'; in the Content-Security-Policy" }
+    else {
+      Write-Utf8 $cfgOut $cfgText.Replace("connect-src 'self';", "connect-src 'self' $origin;")
+      "payments API allowed: $origin"
+      if ($u.Scheme -eq "http") { "WARNING: paymentsApi is http (local testing only). Do not upload this build." }
+    }
+  }
+} else { "payments API not set: /pay shows 'Online payment opens soon'" }
 
 ""
 "Built version $($site.version) ($($values.updated)) into $Out"

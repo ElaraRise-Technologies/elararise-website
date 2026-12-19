@@ -1,0 +1,36 @@
+title: Payment status – ElaraRise
+description: The result of your ElaraRise payment.
+sitemap: no
+---
+<meta name="robots" content="noindex" />
+<script src="/pay.js" defer></script>
+---
+<main>
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Payments</p>
+        <h1>Payment status</h1>
+        <p class="lead">We check the result with our payment provider before showing it here.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <div class="card pay-status" id="pay-status" data-api="{{paymentsApi}}" data-state="checking" aria-live="polite">
+          <h3 data-field="title">Checking your payment&hellip;</h3>
+          <p data-field="message">This usually takes a few seconds. Please keep this page open.</p>
+          <dl class="facts" data-field="details" hidden>
+            <dt>Quote</dt><dd data-field="quoteNumber"></dd>
+            <dt>Amount</dt><dd data-field="amount"></dd>
+            <dt>Reference</dt><dd data-field="reference"></dd>
+          </dl>
+          <p class="pay-actions">
+            <button type="button" class="btn" data-action="recheck" hidden>Check again</button>
+            <a class="btn" data-action="retry" href="/pay" hidden>Try again</a>
+          </p>
+          <noscript><p>Checking the payment needs JavaScript. Write to <a href="mailto:{{email}}?subject=Payment">{{email}}</a> with your quote number and we will confirm it.</p></noscript>
+        </div>
+        <p class="small mt">Questions about a payment? <a href="mailto:{{email}}?subject=Payment%20help">{{email}}</a> &middot; <a href="tel:{{phoneLink}}">{{phone}}</a>. Keep the reference above when you write to us.</p>
+      </div>
+    </section>
+  </main>

@@ -3,7 +3,7 @@
 The site is plain HTML, CSS and JavaScript, so it goes on **Azure Static Web Apps**. The **Free** plan is enough: free HTTPS, a custom domain, and a worldwide network. There's no server to run.
 
 The folder to upload is `elararise-website`. It is **built** from the `website-source` folder: make every change there, run `build.ps1`, then upload. See `website-source/HOW-TO-UPDATE.md`. If you use GitHub (Option A), put **both folders** in the repository and set App location to `/elararise-website`. It already contains `staticwebapp.config.json`, which tells Azure to:
-- serve the clean addresses (`/pos`, `/payments`, `/vision-ai`, `/documents`, `/online`, `/about`, `/contact`, `/privacy`, `/terms`, `/refund`, `/delivery`, `/grievance`),
+- serve the clean addresses (`/pos`, `/payments`, `/vision-ai`, `/documents`, `/online`, `/about`, `/contact`, `/privacy`, `/terms`, `/refund`, `/delivery`, `/grievance`, `/pay`, `/pay/status`),
 - show the site's own "Page not found" page,
 - send the security headers bank and payment-provider reviewers scan for: a Content-Security-Policy, HSTS (HTTPS only), anti-framing, no-sniff, a referrer policy, and a permissions policy that turns off camera, microphone and location.
 
@@ -125,6 +125,7 @@ Do this once the `azurestaticapps.net` address works.
 - [ ] `https://www.elararise.in` and `https://elararise.in` both open with a padlock.
 - [ ] `/pos`, `/payments`, `/vision-ai`, `/documents`, `/online`, `/about`, `/contact` open.
 - [ ] `/privacy`, `/terms`, `/refund`, `/delivery`, `/grievance` open.
+- [ ] `/pay` opens. Until the backend is live it says "Online payment opens soon".
 - [ ] A wrong address, for example `/abc`, shows the ElaraRise "Page not found" page.
 - [ ] Every page footer shows the legal name, registered address, CIN, GSTIN and Udyam number, and links to all five policies.
 - [ ] Security headers pass: test the address at https://securityheaders.com (aim for grade A).

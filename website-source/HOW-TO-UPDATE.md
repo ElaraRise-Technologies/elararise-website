@@ -16,9 +16,9 @@ Make changes **here, in `website-source`**, never in `elararise-website`. `elara
 
 | To change | Edit | Example |
 |---|---|---|
-| Phone, email, address, CIN, GSTIN, Udyam, Tanzania contact | `site.json` | Change `"phone"` and `"phoneLink"` once; every page updates |
+| Phone, email, address, CIN, GSTIN, Udyam, DPIIT, PAN, auditors, Tanzania contact | `site.json` | Change `"phone"` and `"phoneLink"` once; every page updates |
 | Website version shown in the footer | `site.json` → `"version"` | `"2.2"`; the "updated" date is set by the build |
-| Add, remove or change a team member | `team.json` + their photo in `photos\` | See below |
+| Add, remove or change a team member | `team.json` | See below |
 | Text of a page | `pages\<page>.html` | `pages\pos.html` for the POS page |
 | Page title and Google description | First two lines of the page file | `title:` and `description:` |
 | Menu or footer links | `layout.html` | Shared by every page |
@@ -29,24 +29,23 @@ Make changes **here, in `website-source`**, never in `elararise-website`. `elara
 
 ### Words in double braces
 
-`{{phone}}`, `{{email}}`, `{{address}}`, `{{legalName}}`, `{{cin}}`, `{{gstin}}`, `{{udyam}}`, `{{tzContact}}`, `{{tzPhone}}`. In page files these are filled in from `site.json`. Use them instead of typing the details, so a change is made in one place only.
+`{{phone}}`, `{{email}}`, `{{address}}`, `{{legalName}}`, `{{cin}}`, `{{gstin}}`, `{{udyam}}`, `{{dpiit}}`, `{{pan}}`, `{{auditors}}`, `{{tzContact}}`, `{{tzPhone}}`. In page files these are filled in from `site.json`. Use them instead of typing the details, so a change is made in one place only.
 
 ### Team members
 
-1. Put a clear head-and-shoulders photo in `photos\`, for example `new-person.jpg`, plain background, at least 500 × 500 pixels.
-2. Add the person to the right group in `team.json`:
+The About page shows the team as text only: name, role, a short "about" line and qualification. There are no photos (removed 19 December 2026).
+
+1. Add the person to the right group in `team.json`:
    ```json
    {
      "name": "New Person",
-     "photo": "new-person.jpg",
      "role": "Backend Developer",
      "about": "",
      "qualification": "B.Tech CSE, 2024"
    }
    ```
-3. Build. The build crops every photo to the same square, so all the cards match.
-   If a face sits too high or low, add `"face": [x, y, width]` with the pixel position of the centre between the eyes and the ear-to-ear width in the original photo, as the other entries show.
-4. To remove someone, delete their entry from `team.json`. Their photo can stay in `photos\`.
+2. Build.
+3. To remove someone, delete their entry from `team.json`.
 
 ### A new page
 
@@ -64,7 +63,7 @@ Copy an existing page file in `pages\`, change its `title:` and `description:` l
 
 ## Building on Linux or macOS
 
-The build uses Windows GDI+ to crop team photos. Where that is missing, it uses `tools/crop-photo.py` instead (needs Python 3 and `pip install pillow`):
+The build needs only PowerShell 7:
 
 ```bash
 pwsh -NoProfile -File ./build.ps1

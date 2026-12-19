@@ -9,7 +9,7 @@
   --cream: #f8faf8;
   --paper: #ffffff;
   --text: #2c4640;
-  --muted: #5f746e;
+  --muted: #526660;
   --line: rgba(12, 79, 62, 0.14);
   --radius: 6px;
   --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -243,6 +243,7 @@ p { margin: 0 0 1em; }
     display: none; position: absolute; top: 100%; left: 0; right: 0;
     flex-wrap: nowrap; flex-direction: column; align-items: stretch; gap: 0; padding: 0;
     background: var(--cream); border-bottom: 1px solid var(--line);
+    max-height: calc(100vh - 74px);
     max-height: calc(100dvh - 74px); overflow-y: auto;
   }
   .js .nav.open { display: flex; }

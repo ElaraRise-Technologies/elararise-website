@@ -3,7 +3,7 @@ description: The result of your ElaraRise payment.
 sitemap: no
 ---
 <meta name="robots" content="noindex" />
-<script src="/pay.js" defer></script>
+<script src="/pay.js?v={{version}}" defer></script>
 ---
 <main id="main-content" tabindex="-1">
     <section class="page-head">
@@ -16,7 +16,7 @@ sitemap: no
     <section class="section">
       <div class="container narrow">
         <div class="card pay-status" id="pay-status" data-api="{{paymentsApi}}" data-state="checking" aria-live="polite">
-          <h3 data-field="title">Checking your payment&hellip;</h3>
+          <h2 data-field="title">Checking your payment&hellip;</h2>
           <p data-field="message">This usually takes a few seconds. Please keep this page open.</p>
           <dl class="facts" data-field="details" hidden>
             <dt>Quote</dt><dd data-field="quoteNumber"></dd>

@@ -9,7 +9,7 @@
   --cream: #faf7f0;
   --paper: #ffffff;
   --text: #2c4640;
-  --muted: #5f746e;
+  --muted: #526660;
   --line: rgba(12, 79, 62, 0.14);
   --radius: 10px;
   --shadow: 0 12px 30px rgba(12, 79, 62, 0.10);
@@ -332,9 +332,14 @@ p { margin: 0 0 1em; }
   .nav-toggle { display: block; }
   .nav {
     position: absolute; top: 74px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
-    background: var(--cream); border-bottom: 1px solid var(--line); max-height: 0; overflow: hidden; transition: max-height .35s ease;
+    background: var(--cream); border-bottom: 1px solid var(--line); max-height: 0; overflow: hidden; visibility: hidden; transition: max-height .35s ease;
   }
-  .nav.open { max-height: 480px; }
+  .nav.open {
+    max-height: 480px;
+    max-height: min(480px, calc(100vh - 74px));
+    max-height: min(480px, calc(100dvh - 74px));
+    overflow-y: auto; visibility: visible;
+  }
   .nav a { padding: 14px 24px; }
   .nav a:not(.btn)::after { display: none; }
   .nav .btn { margin: 8px 24px 18px; text-align: center; }
@@ -354,6 +359,7 @@ p { margin: 0 0 1em; }
 .pay-amount { font: 700 1.5rem var(--font-head); color: var(--green); }
 .pay-closed h3 { margin-top: 0; }
 .pay-status { border-left: 6px solid var(--muted); }
+.pay-status h2 { font-size: 1.25rem; }
 .pay-status[data-state="paid"] { border-left-color: var(--green); }
 .pay-status[data-state="failed"] { border-left-color: #b8432f; }
 .pay-status[data-state="pending"] { border-left-color: var(--gold); }

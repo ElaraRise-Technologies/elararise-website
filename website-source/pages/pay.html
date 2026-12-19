@@ -1,7 +1,7 @@
 title: Pay a quote or invoice – ElaraRise
 description: Pay an ElaraRise quote or invoice online by UPI, card or net banking. Enter the quote number we sent you.
 ---
-<script src="/pay.js" defer></script>
+<script src="/pay.js?v={{version}}" defer></script>
 ---
 <main>
     <section class="page-head">
@@ -44,7 +44,7 @@ description: Pay an ElaraRise quote or invoice online by UPI, card or net bankin
             </div>
           </noscript>
 
-          <form class="card form" id="pay-lookup" data-api="{{paymentsApi}}" novalidate>
+          <form class="card form" id="pay-lookup" data-api="{{paymentsApi}}" novalidate hidden>
             <h3>Find your quote</h3>
             <label>Quote or invoice number<input type="text" name="quoteNumber" autocomplete="off" inputmode="text" maxlength="40" required /></label>
             <label>Email address on the quote<input type="email" name="email" autocomplete="email" required /></label>

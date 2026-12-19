@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,800;1,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=2.5" />
 </head>
 <body>
   <header class="site-header">
@@ -67,7 +67,7 @@
           </div>
         </div>
 
-        <form class="card form" id="demo" novalidate>
+        <form class="card form" id="demo" data-email="info@elararise.in" novalidate hidden>
           <h3>Book a demo</h3>
           <p class="small">Tell us about your business and we will plan the walkthrough around it.</p>
           <label>Name<input type="text" name="name" autocomplete="name" required /></label>
@@ -97,9 +97,10 @@
           <label>A few words about your business<textarea name="message" rows="4" required></textarea></label>
           <label class="check"><input type="checkbox" name="offers" value="yes" /> Send me news and offers from ElaraRise (optional)</label>
           <p class="small">We use these details only to reply to you. See our <a href="/privacy">Privacy Policy</a>.</p>
-          <button type="submit" class="btn">Send request</button>
+          <button type="submit" class="btn">Open email draft</button>
           <p class="form-note" aria-live="polite"></p>
         </form>
+        <noscript><p><a href="mailto:info@elararise.in?subject=Demo%20request">Request a demo by email</a>.</p></noscript>
       </div>
     </section>
   </main>
@@ -131,6 +132,6 @@
       </div>
     </div>
   </footer>
-  <script src="/script.js"></script>
+  <script src="/script.js?v=2.5"></script>
 </body>
 </html>

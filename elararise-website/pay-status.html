@@ -7,12 +7,12 @@
   <meta name="description" content="The result of your ElaraRise payment." />
   <meta name="theme-color" content="#0C4F3E" />
   <meta name="robots" content="noindex" />
-<script src="/pay.js" defer></script>
+<script src="/pay.js?v=2.5" defer></script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,800;1,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=2.5" />
 </head>
 <body>
   <header class="site-header">
@@ -38,7 +38,7 @@
     <section class="section">
       <div class="container narrow">
         <div class="card pay-status" id="pay-status" data-api="" data-state="checking" aria-live="polite">
-          <h3 data-field="title">Checking your payment&hellip;</h3>
+          <h2 data-field="title">Checking your payment&hellip;</h2>
           <p data-field="message">This usually takes a few seconds. Please keep this page open.</p>
           <dl class="facts" data-field="details" hidden>
             <dt>Quote</dt><dd data-field="quoteNumber"></dd>
@@ -83,6 +83,6 @@
       </div>
     </div>
   </footer>
-  <script src="/script.js"></script>
+  <script src="/script.js?v=2.5"></script>
 </body>
 </html>

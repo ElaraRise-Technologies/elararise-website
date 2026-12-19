@@ -1,0 +1,51 @@
+# Publishes the built site (elararise-website/) to GitHub Pages at https://elararise.in.
+# The site is built from website-source/ with build.ps1 and committed; this only publishes it.
+# GitHub Pages is the interim host until Azure Static Web Apps (HOSTING-ON-AZURE.md) is set up.
+name: Deploy website to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "elararise-website/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Prepare the site for GitHub Pages
+        run: |
+          rm -rf _site
+          cp -r elararise-website _site
+          # Azure applies the routes in staticwebapp.config.json; GitHub Pages cannot.
+          # /pay/status needs a real file, and once pay/ is a folder /pay needs pay/index.html.
+          mkdir -p _site/pay
+          cp _site/pay.html _site/pay/index.html
+          cp _site/pay-status.html _site/pay/status.html
+          rm -f _site/staticwebapp.config.json
+          test -f _site/index.html && test -f _site/404.html && test -f _site/styles.css
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v5

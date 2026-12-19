@@ -77,6 +77,11 @@ description: Call, email or book a demo with ElaraRise. Offices in Nellore, Indi
             <label class="check"><input type="checkbox" name="offers" value="yes" /> Send me news and offers from ElaraRise (optional)</label>
             <p class="small">We use these details to respond to your request and send offers if you opt in. See our <a href="/privacy">Privacy Policy</a>.</p>
             <button type="submit" class="btn">Open email draft</button>
+            <section class="demo-draft" id="demo-draft" aria-label="Email draft" hidden>
+              <p>You can copy this draft into an email to <a href="mailto:{{email}}">{{email}}</a>.</p>
+              <label>Email subject and message<textarea rows="7" readonly></textarea></label>
+              <button type="button" class="btn btn-ghost">Copy draft</button>
+            </section>
             <p class="form-note" aria-live="polite"></p>
           </form>
           <noscript><p><a href="mailto:{{email}}?subject=Demo%20request">Request a demo by email</a>.</p></noscript>

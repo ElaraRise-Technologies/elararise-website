@@ -17,7 +17,7 @@ Make changes **here, in `website-source`**, never in `elararise-website`. `elara
 | To change | Edit | Example |
 |---|---|---|
 | Phone, email, address, CIN, GSTIN, Udyam, DPIIT, PAN, auditors, Tanzania contact | `site.json` | Change `"phone"` and `"phoneLink"` once; every page updates |
-| Build version | `site.json` → `"version"` | `"2.6"`, reported by the build |
+| Build version | `site.json` → `"version"` | `"2.6.1"`, reported by the build |
 | Add, remove or change a team member | `team.json` | See below |
 | Text of a page | `pages\<page>.html` | `pages\pos.html` for the POS page |
 | Page title and Google description | First two lines of the page file | `title:` and `description:` |

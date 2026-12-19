@@ -13,14 +13,13 @@
     { "route": "/delivery", "rewrite": "/delivery.html" },
     { "route": "/grievance", "rewrite": "/grievance.html" },
     { "route": "/pay", "rewrite": "/pay.html" },
-    { "route": "/pay/status", "rewrite": "/pay-status.html", "headers": { "cache-control": "no-store" } },
-    { "route": "/images/*", "headers": { "cache-control": "public, max-age=604800" } }
+    { "route": "/pay/status", "rewrite": "/pay-status.html", "headers": { "cache-control": "no-store" } }
   ],
   "responseOverrides": {
     "404": { "rewrite": "/404.html", "statusCode": 404 }
   },
   "globalHeaders": {
-    "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'; upgrade-insecure-requests",
+    "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'; upgrade-insecure-requests",
     "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",

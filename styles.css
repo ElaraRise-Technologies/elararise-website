@@ -45,6 +45,7 @@
 }
 
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -189,12 +190,12 @@ em, .italic {
 }
 
 .section {
-  padding: var(--gap-xl) 0;
+  padding-block: var(--gap-xl);
   position: relative;
 }
 
 .section-sm {
-  padding: var(--gap-l) 0;
+  padding-block: var(--gap-l);
 }
 
 .divider {
@@ -375,7 +376,7 @@ em, .italic {
    ------------------------------------------------------------ */
 
 .hero {
-  padding: 5rem 0 7rem;
+  padding-block: 5rem 7rem;
   position: relative;
 }
 
@@ -481,7 +482,7 @@ transform:translateY(-6px);
 
 .capabilities {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 0;
   border-top: 1px solid var(--rule);
 }
@@ -494,9 +495,10 @@ transform:translateY(-6px);
   transition: background 0.3s var(--ease);
 }
 
-.capability:nth-child(3n) {
+.capability:nth-child(2n) {
   border-right: none;
   padding-right: 0;
+  padding-left: 2rem;
 }
 
 .capability:nth-child(n+4) {
@@ -719,7 +721,7 @@ transform:translateY(-6px);
    ------------------------------------------------------------ */
 
 .pullquote {
-  padding: var(--gap-xl) 0;
+  padding-block: var(--gap-xl);
   text-align: left;
 }
 
@@ -864,7 +866,7 @@ transform:translateY(-6px);
 
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 0;
   border-top: 1px solid var(--rule);
 }
@@ -875,7 +877,7 @@ transform:translateY(-6px);
   border-right: 1px solid var(--hair);
 }
 
-.person:nth-child(3n) {
+.person:nth-child(2n) {
   border-right: none;
 }
 
@@ -2162,9 +2164,9 @@ position:absolute;
 
 top:60px;
 
-left:18%;
+left:25%;
 
-right:18%;
+right:25%;
 
 height:2px;
 
@@ -2212,27 +2214,15 @@ transform:translateX(-50%);
 
 .node-left{
 
-left:17%;
+left:calc(25% - 11px);
 
 top:52px;
-
-}
-
-.node-middle{
-
-left:50%;
-
-top:52px;
-
-transform:translateX(-50%);
-
-animation-delay:.5s;
 
 }
 
 .node-right{
 
-right:17%;
+right:calc(25% - 11px);
 
 top:52px;
 
@@ -2276,7 +2266,7 @@ box-shadow:
 display:grid;
 
 grid-template-columns:
-repeat(3,1fr);
+repeat(2,1fr);
 
 gap:2rem;
 
@@ -2394,4 +2384,39 @@ width:100%;
 
 }
 
+}
+
+/* ------------------------------------------------------------
+   Stats row: stack to 2 columns on tablets and phones
+   ------------------------------------------------------------ */
+@media (max-width: 900px) {
+  .stats-section {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 2.5rem 1.25rem;
+  }
+  .stat {
+    padding: 1.5rem 1rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   Architecture connector: single stem when cards stack
+   ------------------------------------------------------------ */
+@media (max-width: 900px) {
+  .platform-connector {
+    height: 60px;
+  }
+  .horizontal-line,
+  .node-left,
+  .node-right {
+    display: none;
+  }
+}
+
+/* Office cards: let long values (e.g. the CIN) wrap instead of overflowing */
+.office dd,
+.office address {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }

@@ -28,7 +28,7 @@ foreach ($group in $team.groups) {
   [void]$sb.AppendLine("        <div class=""team-grid"">")
   foreach ($p in $group.people) {
     $name = ConvertTo-Html $p.name
-    [void]$sb.AppendLine("          <article class=""member reveal"">")
+    [void]$sb.AppendLine("          <article class=""member"">")
     [void]$sb.Append("            <div class=""member-body""><h4>$name</h4><p class=""role"">$(ConvertTo-Html $p.role)</p>")
     if ($p.about) { [void]$sb.Append("<p>$(ConvertTo-Html $p.about)</p>") }
     if ($p.qualification) { [void]$sb.Append("<p class=""qual"">$(ConvertTo-Html $p.qualification)</p>") }

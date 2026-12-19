@@ -29,7 +29,7 @@ Make changes **here, in `website-source`**, never in `elararise-website`. `elara
 
 ### Words in double braces
 
-`{{phone}}`, `{{email}}`, `{{address}}`, `{{legalName}}`, `{{cin}}`, `{{gstin}}`, `{{udyam}}`, `{{dpiit}}`, `{{pan}}`, `{{auditors}}`, `{{tzContact}}`, `{{tzPhone}}`. In page files these are filled in from `site.json`. Use them instead of typing the details, so a change is made in one place only.
+`{{phone}}`, `{{email}}`, `{{address}}`, `{{legalName}}`, `{{cin}}`, `{{gstin}}`, `{{udyam}}`, `{{dpiit}}`, `{{pan}}`, `{{auditors}}`, `{{tzPhone}}`. In page files these are filled in from `site.json`. Use them instead of typing the details, so a change is made in one place only.
 
 ### Team members
 

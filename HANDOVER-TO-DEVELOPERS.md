@@ -17,10 +17,11 @@ Until the Azure Static Web App exists, `.github/workflows/pages.yml` publishes `
 
 ## Hosting steps
 
-1. Create a private GitHub repository with both `elararise-website/` and `website-source/`.
-2. Create an Azure Static Web App: **Free** plan, Build preset **Custom**, App location `/elararise-website`, Api and Output location empty.
-3. Add the custom domains `www.elararise.in` (CNAME) and `elararise.in` (TXT validation, then an ALIAS, ANAME or flattened CNAME record; not forwarding, because it is the main address). Make `elararise.in` (without www) the main address and send `www` to it: `sitemap.xml`, `robots.txt` and the canonical tag all use `https://elararise.in` (decided 19 December 2026).
-4. **Don't touch the MX records**, so company email keeps working.
+1. **Delete `elararise-website/src/`.** It holds three empty files that aren't part of the site.
+2. Create a private GitHub repository with both `elararise-website/` and `website-source/`.
+3. Create an Azure Static Web App: **Free** plan, Build preset **Custom**, App location `/elararise-website`, Api and Output location empty.
+4. Add the custom domains `www.elararise.in` (CNAME) and `elararise.in` (TXT validation, then an ALIAS, ANAME or flattened CNAME record; not forwarding, because it is the main address). Make `elararise.in` (without www) the main address and send `www` to it: `sitemap.xml`, `robots.txt` and the canonical tag all use `https://elararise.in` (decided 19 December 2026).
+5. **Don't touch the MX records**, so company email keeps working.
 
 ## Check after it's live
 

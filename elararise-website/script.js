@@ -1,62 +1,82 @@
 // ElaraRise website interactions (plain JavaScript, no libraries)
+// Content is visible without JS; this class turns on the scroll animations.
+document.documentElement.classList.add("js");
+
 document.addEventListener("DOMContentLoaded", () => {
+  const header = document.querySelector(".site-header");
   const nav = document.querySelector(".nav");
   const toggle = document.querySelector(".nav-toggle");
 
-  const setMenuOpen = (open) => {
-    nav.classList.toggle("open", open);
+  // Mark the current page in the menu, footer and policy tabs
+  const here = location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/").replace(/\/$/, "") || "/";
+  document.querySelectorAll(".nav a, .policy-nav a").forEach((a) => {
+    const path = new URL(a.href).pathname.replace(/\/$/, "") || "/";
+    if (path === here && !a.classList.contains("btn")) a.setAttribute("aria-current", "page");
+  });
+
+  // Header shadow on scroll + back-to-top button
+  const toTop = document.createElement("button");
+  toTop.className = "to-top";
+  toTop.setAttribute("aria-label", "Back to top");
+  toTop.textContent = "\u2191";
+  document.body.appendChild(toTop);
+  const onScroll = () => {
+    header.classList.toggle("scrolled", window.scrollY > 10);
+    toTop.classList.toggle("show", window.scrollY > 600);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  // Mobile menu
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  };
-  toggle.addEventListener("click", () => setMenuOpen(!nav.classList.contains("open")));
-  nav.addEventListener("click", (event) => {
-    if (event.target.closest("a")) setMenuOpen(false);
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && nav.classList.contains("open") && toggle.offsetWidth > 0) {
-      setMenuOpen(false);
-      toggle.focus();
-    }
-  });
-  document.documentElement.classList.add("js");
-
-  const here = location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/").replace(/\/$/, "") || "/";
-  document.querySelectorAll(".nav a, .policy-nav a").forEach((link) => {
-    if (link.pathname === here && !link.hash) link.setAttribute("aria-current", "page");
   });
 
-  const form = document.getElementById("demo-form");
-  if (!form) return;
+  // Reveal on scroll
+  const revealer = new IntersectionObserver(
+    (entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("visible"); revealer.unobserve(e.target); }
+    }),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll(".reveal").forEach((el, i) => {
+    el.style.transitionDelay = (i % 3) * 80 + "ms";
+    revealer.observe(el);
+  });
 
-  const note = form.querySelector(".form-note");
-  const wanted = new URLSearchParams(location.search).get("interest");
-  const interest = form.elements.interest;
-  if (Array.from(interest.options).some((option) => option.value === wanted)) interest.value = wanted;
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    let firstInvalid;
-    form.querySelectorAll("[required]").forEach((field) => {
-      field.value = field.value.trim();
-      const invalid = !field.validity.valid || (field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value));
-      field.classList.toggle("invalid", invalid);
-      field.setAttribute("aria-invalid", String(invalid));
-      if (invalid && !firstInvalid) firstInvalid = field;
+  // Demo form (Contact page): check the fields, then open the visitor's email app
+  const form = document.getElementById("demo");
+  if (form) {
+    const note = form.querySelector(".form-note");
+    // Pre-select "Interested in" from links such as /contact?interest=online#demo
+    const wanted = new URLSearchParams(location.search).get("interest");
+    const interest = form.querySelector('select[name="interest"]');
+    if (wanted && interest && interest.querySelector(`option[value="${CSS.escape(wanted)}"]`)) interest.value = wanted;
+    form.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      let ok = true;
+      form.querySelectorAll("[required]").forEach((f) => {
+        const v = f.value.trim();
+        const valid = v !== "" && (f.type !== "email" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+        f.classList.toggle("invalid", !valid);
+        if (!valid) ok = false;
+      });
+      if (!ok) {
+        note.className = "form-note err";
+        note.textContent = "Please fill in your name, a valid email and a short note.";
+        return;
+      }
+      const d = new FormData(form);
+      const interestLabel = interest ? interest.options[interest.selectedIndex].text : "";
+      const subject = `${interestLabel || "Demo request"}: ${d.get("business")}`;
+      const body = `Name: ${d.get("name")}\nPhone: ${d.get("phone")}\nEmail: ${d.get("email")}\nInterested in: ${interestLabel}\nBusiness type: ${d.get("business")}\nNews and offers: ${d.get("offers") === "yes" ? "Yes, I agree" : "No"}\n\n${d.get("message")}`;
+      window.location.href = `mailto:info@elararise.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      note.className = "form-note ok";
+      note.textContent = "Thank you. Your email app should open with the request ready to send.";
+      form.reset();
     });
-    if (firstInvalid) {
-      note.className = "form-note err";
-      note.textContent = "Enter your name, a valid email address and a few words about your business.";
-      firstInvalid.focus();
-      return;
-    }
-
-    const data = new FormData(form);
-    const interestLabel = interest.options[interest.selectedIndex].text;
-    const subject = `${interestLabel}: ${data.get("business")}`;
-    const body = `Name: ${data.get("name")}\nPhone: ${data.get("phone")}\nEmail: ${data.get("email")}\nInterested in: ${interestLabel}\nBusiness type: ${data.get("business")}\nNews and offers: ${data.get("offers") === "yes" ? "Yes, I agree" : "No"}\n\n${data.get("message")}`;
-    window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    note.className = "form-note ok";
-    note.textContent = "Send the draft from your email app to complete the request.";
-  });
-  form.hidden = false;
+  }
 });

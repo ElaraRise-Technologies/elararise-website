@@ -17,7 +17,7 @@ Make changes **here, in `website-source`**, never in `elararise-website`. `elara
 | To change | Edit | Example |
 |---|---|---|
 | Phone, email, address, CIN, GSTIN, Udyam, DPIIT, PAN, auditors, Tanzania contact | `site.json` | Change `"phone"` and `"phoneLink"` once; every page updates |
-| Build version | `site.json` → `"version"` | `"2.6"`, reported by the build |
+| Website version shown in the footer | `site.json` → `"version"` | `"2.2"`; the "updated" date is set by the build |
 | Add, remove or change a team member | `team.json` | See below |
 | Text of a page | `pages\<page>.html` | `pages\pos.html` for the POS page |
 | Page title and Google description | First two lines of the page file | `title:` and `description:` |
@@ -75,4 +75,4 @@ pwsh -NoProfile -File ./build.ps1
 - [ ] Policies changed? Update the "Effective" date at the top of that policy page, and tell customers by email if the change is important.
 - [ ] No partner, bank or provider names or logos without a signed agreement and their written permission.
 - [ ] Nothing describes how the product is built (design, code, customers' names or prices), only what it does.
-- [ ] Raise `"version"` in `site.json` for each release.
+- [ ] Raise `"version"` in `site.json` so you can tell which version is live (it shows at the bottom of every page).

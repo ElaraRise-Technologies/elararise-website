@@ -55,12 +55,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const subject = `${interestLabel}: ${data.get("business")}`;
     const body = `Name: ${data.get("name")}\nPhone: ${data.get("phone")}\nEmail: ${data.get("email")}\nInterested in: ${interestLabel}\nBusiness type: ${data.get("business")}\nNews and offers: ${data.get("offers") === "yes" ? "Yes, I agree" : "No"}\n\n${data.get("message")}`;
     window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    const emailLink = document.createElement("a");
-    emailLink.href = `mailto:${form.dataset.email}`;
-    emailLink.textContent = form.dataset.email;
-    note.className = "form-note";
-    note.textContent = "Send the draft from your email app. If no draft opens, email ";
-    note.append(emailLink, " directly.");
+    note.className = "form-note ok";
+    note.textContent = "Send the draft from your email app to complete the request.";
   });
   form.hidden = false;
 });

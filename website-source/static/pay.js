@@ -19,6 +19,9 @@
   const PAYPAGE_HOSTS = [/(^|\.)phonepe\.com$/];
 
   const MESSAGES = {
+    __proto__: null,
+    INVALID_REQUEST: "Check the details on your quote and try again.",
+    PAYMENT_NOT_FOUND: "We could not find this payment. Contact us with your quote number if you need help.",
     QUOTE_NOT_FOUND: "We could not find that quote for this email address. Check both, or write to us.",
     QUOTE_ALREADY_PAID: "This quote has already been paid. Thank you.",
     QUOTE_EXPIRED: "This quote has expired. Write to us and we will send a new one.",
@@ -63,7 +66,7 @@
 
   const say = (note, kind, code) => {
     note.className = "form-note " + kind;
-    note.textContent = MESSAGES[code] || code;
+    note.textContent = MESSAGES[code] || MESSAGES.DEFAULT;
   };
 
   const set = (root, field, value) => {
@@ -80,11 +83,11 @@
     const base = apiBase(lookup);
 
     if (!base) {
-      lookup.hidden = true;
       closed.hidden = false;
       return;
     }
 
+    lookup.hidden = false;
     const note = lookup.querySelector(".form-note");
     const payNote = summary.querySelector(".form-note");
     const payBtn = summary.querySelector('[data-action="pay"]');
@@ -180,7 +183,12 @@
       set(box, "message", message);
     };
 
-    if (!base || !ORDER_RE.test(order)) {
+    if (!base) {
+      show("unavailable", "Online payment opens soon", "Contact us with your quote number for current payment options.");
+      return;
+    }
+
+    if (!ORDER_RE.test(order)) {
       show("failed", "We could not find this payment", "Open this page from the payment page, or write to us with your quote number.");
       retry.hidden = false;
       return;

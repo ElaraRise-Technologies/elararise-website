@@ -45,7 +45,7 @@ description: Call, email or book a demo with ElaraRise. Offices in Nellore, Indi
           </div>
         </div>
 
-        <form class="card form" id="demo" novalidate>
+        <form class="card form" id="demo" data-email="{{email}}" novalidate hidden>
           <h3>Book a demo</h3>
           <p class="small">Tell us about your business and we will plan the walkthrough around it.</p>
           <label>Name<input type="text" name="name" autocomplete="name" required /></label>
@@ -75,9 +75,10 @@ description: Call, email or book a demo with ElaraRise. Offices in Nellore, Indi
           <label>A few words about your business<textarea name="message" rows="4" required></textarea></label>
           <label class="check"><input type="checkbox" name="offers" value="yes" /> Send me news and offers from ElaraRise (optional)</label>
           <p class="small">We use these details only to reply to you. See our <a href="/privacy">Privacy Policy</a>.</p>
-          <button type="submit" class="btn">Send request</button>
+          <button type="submit" class="btn">Open email draft</button>
           <p class="form-note" aria-live="polite"></p>
         </form>
+        <noscript><p><a href="mailto:{{email}}?subject=Demo%20request">Request a demo by email</a>.</p></noscript>
       </div>
     </section>
   </main>

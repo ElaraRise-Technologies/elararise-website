@@ -73,10 +73,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const interestLabel = interest ? interest.options[interest.selectedIndex].text : "";
       const subject = `${interestLabel || "Demo request"}: ${d.get("business")}`;
       const body = `Name: ${d.get("name")}\nPhone: ${d.get("phone")}\nEmail: ${d.get("email")}\nInterested in: ${interestLabel}\nBusiness type: ${d.get("business")}\nNews and offers: ${d.get("offers") === "yes" ? "Yes, I agree" : "No"}\n\n${d.get("message")}`;
-      window.location.href = `mailto:info@elararise.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      note.className = "form-note ok";
-      note.textContent = "Thank you. Your email app should open with the request ready to send.";
-      form.reset();
+      const emailLink = document.createElement("a");
+      emailLink.href = `mailto:${form.dataset.email}`;
+      emailLink.textContent = form.dataset.email;
+      note.className = "form-note";
+      note.textContent = "Send the draft from your email app. If no draft opens, email ";
+      note.append(emailLink, " directly.");
+      window.location.href = `${emailLink.getAttribute("href")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
+    form.hidden = false;
   }
 });

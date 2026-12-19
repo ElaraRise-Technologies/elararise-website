@@ -1,51 +1,32 @@
 title: Pay a quote or invoice – ElaraRise
-description: Pay an ElaraRise quote or invoice online by UPI, card or net banking. Enter the quote number we sent you.
+description: Find out how to pay a quote or invoice issued by ElaraRise.
 ---
 <script src="/pay.js" defer></script>
 ---
-<main>
+<main id="main-content" tabindex="-1">
     <section class="page-head">
       <div class="container">
-        <p class="eyebrow">Payments</p>
-        <h1>Pay a quote or invoice.</h1>
-        <p class="lead">Pay ElaraRise for a quote or invoice we have sent you, online by UPI, card or net banking.</p>
+        <h1>Pay a quote or invoice</h1>
+        <p class="lead">Payment options for a quote or invoice issued by ElaraRise.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container contact pay-layout">
-        <div class="offices">
-          <div class="card reveal">
-            <h3>How it works</h3>
-            <ol class="steps">
-              <li>Enter the quote or invoice number and the email address we sent it to.</li>
-              <li>Check the amount. It is the total on your quote, including GST.</li>
-              <li>Pay on our payment provider&rsquo;s secure page. ElaraRise never sees your card number, CVV, UPI PIN or bank password.</li>
-              <li>You see the result here. We give you access within 1 working day of payment, as our <a href="/delivery">Delivery Policy</a> says.</li>
-            </ol>
-          </div>
-          <div class="card reveal">
-            <p><strong>No quote yet?</strong> <a href="/contact#demo">Book a demo</a> and we will send one.</p>
-            <p><strong>Refunds and cancellation:</strong> see our <a href="/refund">Cancellation and Refund Policy</a>.</p>
-            <p><strong>Help with a payment:</strong> <a href="mailto:{{email}}?subject=Payment%20help">{{email}}</a> &middot; <a href="tel:{{phoneLink}}">{{phone}}</a></p>
-            <p class="small">This page is for paying ElaraRise for our own services. To take payments from your customers at your counter, see <a href="/payments">ElaraRise Payments</a>. We will never ask for your OTP, PIN or password.</p>
-          </div>
-        </div>
-
         <div>
           <div class="card notice pay-closed" id="pay-closed" hidden>
-            <h3>Online payment opens soon</h3>
+            <h2>Online payment opens soon</h2>
             <p>To pay a quote now, write to <a href="mailto:{{email}}?subject=Payment">{{email}}</a> or call <a href="tel:{{phoneLink}}">{{phone}}</a> with your quote number.</p>
           </div>
 
           <noscript>
             <div class="card notice">
-              <p>Online payment needs JavaScript. Please turn it on, or write to <a href="mailto:{{email}}?subject=Payment">{{email}}</a> with your quote number.</p>
+              <p><a href="mailto:{{email}}?subject=Payment">Ask us how to pay by email</a>. Include your quote number.</p>
             </div>
           </noscript>
 
-          <form class="card form" id="pay-lookup" data-api="{{paymentsApi}}" novalidate>
-            <h3>Find your quote</h3>
+          <form class="card form" id="pay-lookup" data-api="{{paymentsApi}}" novalidate hidden>
+            <h2>Find your quote</h2>
             <label>Quote or invoice number<input type="text" name="quoteNumber" autocomplete="off" inputmode="text" maxlength="40" required /></label>
             <label>Email address on the quote<input type="email" name="email" autocomplete="email" required /></label>
             <button type="submit" class="btn">Find quote</button>
@@ -53,7 +34,7 @@ description: Pay an ElaraRise quote or invoice online by UPI, card or net bankin
           </form>
 
           <div class="card form pay-summary" id="pay-summary" hidden>
-            <h3>Check and pay</h3>
+            <h2 tabindex="-1">Check and pay</h2>
             <dl class="facts">
               <dt>Quote</dt><dd data-field="quoteNumber"></dd>
               <dt>For</dt><dd data-field="description"></dd>
@@ -64,6 +45,24 @@ description: Pay an ElaraRise quote or invoice online by UPI, card or net bankin
             <button type="button" class="btn" data-action="pay">Pay securely</button>
             <button type="button" class="btn btn-ghost" data-action="back">Use a different quote</button>
             <p class="form-note" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="offices">
+          <div class="card">
+            <h2>How it works</h2>
+            <ol class="steps">
+              <li>Enter the quote or invoice number and the email address we sent it to.</li>
+              <li>Check the amount. It is the total on your quote, including GST.</li>
+              <li>Pay on our payment provider&rsquo;s secure page. ElaraRise never sees your card number, CVV, UPI PIN or bank password.</li>
+              <li>You see the result here. We give you access within 1 working day of payment, as our <a href="/delivery">Delivery Policy</a> says.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <p><strong>Need a quote?</strong> <a href="/contact#demo">Contact us with your requirements</a>.</p>
+            <p><strong>Refunds and cancellation:</strong> see our <a href="/refund">Cancellation and Refund Policy</a>.</p>
+            <p><strong>Help with a payment:</strong> <a href="mailto:{{email}}?subject=Payment%20help">{{email}}</a> &middot; <a href="tel:{{phoneLink}}">{{phone}}</a></p>
+            <p class="small">This page is for paying ElaraRise for our own services. To take payments from your customers at your counter, see <a href="/payments">ElaraRise Payments</a>. We will never ask for your OTP, PIN or password.</p>
           </div>
         </div>
       </div>

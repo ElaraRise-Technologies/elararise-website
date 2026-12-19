@@ -4,68 +4,46 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About ElaraRise</title>
-  <meta name="description" content="A Nellore technology company built by operators, for operators." />
+  <meta name="description" content="ElaraRise is a technology company founded in Nellore by retail and hospitality operators with experience in East Africa." />
   <meta name="theme-color" content="#0C4F3E" />
   
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,800;1,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="/" class="logo" aria-label="ElaraRise home"><span class="sun" aria-hidden="true"></span><span class="logo-text">ElaraRise</span></a>
-      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-      <nav class="nav" aria-label="Main">
+      <button type="button" class="nav-toggle" aria-controls="main-nav" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav id="main-nav" class="nav" aria-label="Main">
         <a href="/pos">POS</a><a href="/payments">Payments</a><a href="/vision-ai">Vision AI</a><a href="/documents">Documents</a><a href="/online">Online</a><a href="/about">About</a><a href="/contact">Contact</a>
-        <a href="/contact#demo" class="btn btn-small">Book a demo</a>
+        <a href="/contact#demo" class="btn btn-small">Request a demo</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="page-head">
       <div class="container">
-        <p class="eyebrow">About us</p>
-        <h1>Built by operators, for operators.</h1>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container intro-split">
-        <div class="reveal">
-          <p class="lead">ElaraRise Technologies Private Limited is a DPIIT-recognised technology company founded in 2026 in Nellore, Andhra Pradesh, with a team in Tanzania.</p>
-          <p>Our founders bring more than a decade of running multi-brand quick-service restaurants and airport hospitality in East Africa, and a lifetime in trade and costing. We built ElaraRise because counters lose money in small moments that no report shows.</p>
-          <p>We are a family-led, women-led company. We do honest business, and we build technology that helps people do their work, never replaces them.</p>
-          <div class="badges"><span class="badge">DPIIT recognised</span><span class="badge">Founded 2026, Nellore</span><span class="badge">Family-led, women-led</span></div>
-        </div>
-        <div class="promise reveal">
-          <span>Our promise</span>
-          Your counter never stops, your data stays yours, and a person always makes the final call.
-        </div>
+        <h1>About ElaraRise</h1>
+        <p class="lead">A family-led, women-led technology company founded in Nellore, Andhra Pradesh, in 2026.</p>
       </div>
     </section>
 
     <section class="section" id="story">
       <div class="container narrow">
-        <div class="section-head"><p class="eyebrow">Our story</p><h2>Founded by operators. Engineered for the ground.</h2></div>
-        <div class="reveal">
-          <p>The insight behind ElaraRise came from more than a decade of operating quick-service and hospitality businesses across Tanzania &mdash; multi-brand franchises, premium airport lounges, and retail sites where the operating reality is very different from the assumptions baked into imported enterprise software.</p>
-          <p>Bandwidth is expensive. Power is intermittent. And the systems that best serve these realities do not yet exist &mdash; because almost no one has built them from the inside.</p>
-          <p>ElaraRise exists to build that layer: technology that keeps the counter working when the internet or the power does not.</p>
-          <p>We are deliberately narrow. Our market sequence is declared in advance, and we build only what we have earned the right to build.</p>
-          <p>We own our intellectual property from day one.</p>
-          <p>The company is incorporated in India, recognised by the Department for Promotion of Industry and Internal Trade under the Startup India programme, and operates in East Africa through a registered Tanzanian affiliate.</p>
-        </div>
+        <h2>From running counters to building software</h2>
+        <p>Our founders draw on more than a decade of running quick-service restaurants, airport lounges and retail sites in Tanzania, along with experience in trade and costing.</p>
+        <p>At those sites, power cuts, expensive bandwidth and unreliable internet shaped how the counter ran. One result is a POS designed to save bills locally and sync them after the connection returns.</p>
+        <p>ElaraRise is incorporated in India and recognised under Startup India. In Tanzania, we work through a registered affiliate in Dar es Salaam.</p>
       </div>
     </section>
 
     <section class="section section-gold" id="company">
       <div class="container narrow">
-        <div class="section-head"><p class="eyebrow">Company details</p><h2>Registered and verifiable</h2></div>
-        <div class="card reveal">
+        <div class="section-head"><h2>Company registration</h2></div>
+        <div class="card">
           <dl class="facts">
             <dt>Legal name</dt><dd>ElaraRise Technologies Private Limited</dd>
             <dt>Company type</dt><dd>Private limited company, incorporated 24 January 2026, Republic of India</dd>
@@ -85,31 +63,31 @@
 
     <section class="section section-alt" id="team">
       <div class="container">
-        <div class="section-head"><p class="eyebrow">Our team</p><h2>The people behind ElaraRise</h2></div>
+        <div class="section-head"><h2>Team</h2></div>
         <h3 class="group-title">Directors</h3>
         <div class="team-grid">
-          <article class="member reveal">
+          <article class="member">
             <div class="member-body"><h4>Shaik Nagoor</h4><p class="role">Director</p><p>Over a decade as Group CFO in Tanzanian quick-service and hospitality operations, spanning multi-brand franchises and premium airport retail across thirty-plus sites. Leads the company's strategy, finances, customers, partnerships and vendor governance.</p><p class="qual">M.Com, SV University, Tirupati</p></div>
           </article>
-          <article class="member reveal">
+          <article class="member">
             <div class="member-body"><h4>Shaik Maimoon</h4><p class="role">Director and Chief Technology Officer</p><p>Leads technology: Vision AI engineering and the Owner mobile application.</p><p class="qual">B.Tech CSE (AI/ML), GITAM; M.Tech CSE (AI/ML), JAIN University (2025–present)</p></div>
           </article>
         </div>
         <h3 class="group-title">Engineering</h3>
         <div class="team-grid">
-          <article class="member reveal">
+          <article class="member">
             <div class="member-body"><h4>C. Supraja Reddy</h4><p class="role">Vision AI Engineer</p><p class="qual">B.Tech CSE (AI/ML) 2025, GITAM</p></div>
           </article>
-          <article class="member reveal">
+          <article class="member">
             <div class="member-body"><h4>Lakshmaiah Kolli</h4><p class="role">Senior Backend Developer</p><p class="qual">B.Sc 2021, Vikrama Simhapuri University, Nellore</p></div>
           </article>
-          <article class="member reveal">
+          <article class="member">
             <div class="member-body"><h4>Farook Sayed</h4><p class="role">AI Specialist</p><p class="qual">M.S. ECE, CU Boulder (2024–2027); B.Tech EEE, JNTU Anantapur</p></div>
           </article>
         </div>
         <h3 class="group-title">Operations and oversight</h3>
         <div class="team-grid">
-          <article class="member reveal">
+          <article class="member">
             <div class="member-body"><h4>Hadi Raza</h4><p class="role">Operations Director, Tanzania</p><p>Leads our operations in Tanzania through DSM IoT and ICT Company Limited, Dar es Salaam.</p><p class="qual">Bachelor of Commerce, University of Karachi</p></div>
           </article>
         </div>
@@ -117,25 +95,14 @@
     </section>
 
     <section class="section" id="principles">
-      <div class="container">
-        <div class="section-head"><p class="eyebrow">Operating principles</p><h2>We are deliberate about what we build &mdash; and what we don&rsquo;t.</h2></div>
-        <ul class="features">
-          <li class="reveal"><strong>I. Build for the ground.</strong>Every design decision is tested against the operating reality of East Africa &mdash; power interruptions, bandwidth cost, and field conditions. The platform is hardened before it is polished.</li>
-          <li class="reveal"><strong>II. Own the IP. Forever.</strong>ElaraRise owns one hundred per cent of all intellectual property created in our engagements. No vendor retains rights. The architecture is our asset and our answer to every future pricing negotiation.</li>
-          <li class="reveal"><strong>III. Architectural discipline over feature velocity.</strong>We would rather ship a narrow foundation extremely well than a broad product that cannot scale.</li>
-          <li class="reveal"><strong>IV. Real intelligence from real data.</strong>AI that reasons from a decade of actual operating data outperforms AI that reasons from generic benchmarks. We bring genuine context into every analytical output, calibrated to the markets we serve.</li>
-          <li class="reveal"><strong>V. Declared markets. Declared sequences.</strong>Tanzania first. Then Zanzibar, Kenya, Uganda, Maldives. We do not chase opportunity outside our sequence. Depth compounds; breadth dilutes.</li>
+      <div class="container narrow">
+        <h2>How we work</h2>
+        <ul class="principles">
+          <li>Test the basics against the conditions staff work in, including unreliable power and internet.</li>
+          <li>Keep ownership of the software we develop and test the core product before expanding it.</li>
+          <li>Use operating experience and data to guide product decisions. Managers review the transactions Vision AI flags.</li>
+          <li>Expand in stages. Our East Africa work starts in Tanzania, with Zanzibar, Kenya, Uganda and the Maldives on the wider roadmap.</li>
         </ul>
-      </div>
-    </section>
-
-    <section class="band">
-      <div class="container band-inner">
-        <div>
-          <h2>Talk to the people who built it.</h2>
-          <p>Demos are given by a member of our founding team.</p>
-        </div>
-        <a href="/contact#demo" class="btn btn-gold">Book a demo</a>
       </div>
     </section>
   </main>
@@ -145,25 +112,25 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="/" class="logo" aria-label="ElaraRise home"><span class="sun" aria-hidden="true"></span><span class="logo-text">ElaraRise</span></a>
-          <p>Billing, payments and a second pair of eyes for shops and restaurants in India and East Africa. Built in Nellore.</p>
+          <p>Software for shops and restaurants. Built in Nellore, Andhra Pradesh.</p>
         </div>
         <nav class="footer-col" aria-label="Products">
-          <h4>Products</h4>
+          <h2>Products</h2>
           <a href="/pos">ElaraRise POS</a><a href="/payments">Payments</a><a href="/vision-ai">Vision AI</a><a href="/documents">Documents</a><a href="/online">ElaraRise Online</a>
         </nav>
         <nav class="footer-col" aria-label="Company">
-          <h4>Company</h4>
+          <h2>Company</h2>
           <a href="/about">About us</a><a href="/contact">Contact</a><a href="/payments#partners">For payment partners</a><a href="/pay">Pay a quote</a><a href="/grievance">Grievance redressal</a><a href="/grievance#report">Report a concern</a>
         </nav>
         <nav class="footer-col" aria-label="Policies">
-          <h4>Policies</h4>
+          <h2>Policies</h2>
           <a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/refund">Cancellation and Refunds</a><a href="/delivery">Delivery Policy</a>
         </nav>
       </div>
       <div class="footer-legal">
         <p><strong>ElaraRise Technologies Private Limited</strong><span class="sep">|</span>D. No. 26-2-809, Chandra Mouli Nagar 11th Street, Vedayapalem, Nellore, Andhra Pradesh 524004, India</p>
         <p>CIN U62013AP2026PTC123610<span class="sep">|</span>GSTIN 37AAJCE4471B1ZR<span class="sep">|</span>Udyam UDYAM-AP-08-0109232<span class="sep">|</span>DPIIT-recognised startup</p>
-        <p><a href="tel:+918696224499">+91 86962 24499</a><span class="sep">|</span><a href="mailto:info@elararise.in">info@elararise.in</a><span class="sep">|</span>&copy; 2026 ElaraRise Technologies Private Limited. All rights reserved.<span class="sep">|</span>Website version 2.5, updated 19 December 2026</p>
+        <p><a href="tel:+918696224499">+91 86962 24499</a><span class="sep">|</span><a href="mailto:info@elararise.in">info@elararise.in</a><span class="sep">|</span>&copy; 2026 ElaraRise Technologies Private Limited. All rights reserved.</p>
       </div>
     </div>
   </footer>

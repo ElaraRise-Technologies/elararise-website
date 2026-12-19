@@ -4,70 +4,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pay a quote or invoice – ElaraRise</title>
-  <meta name="description" content="Pay an ElaraRise quote or invoice online by UPI, card or net banking. Enter the quote number we sent you." />
+  <meta name="description" content="Find out how to pay a quote or invoice issued by ElaraRise." />
   <meta name="theme-color" content="#0C4F3E" />
   <script src="/pay.js" defer></script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,800;1,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="/" class="logo" aria-label="ElaraRise home"><span class="sun" aria-hidden="true"></span><span class="logo-text">ElaraRise</span></a>
-      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-      <nav class="nav" aria-label="Main">
+      <button type="button" class="nav-toggle" aria-controls="main-nav" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav id="main-nav" class="nav" aria-label="Main">
         <a href="/pos">POS</a><a href="/payments">Payments</a><a href="/vision-ai">Vision AI</a><a href="/documents">Documents</a><a href="/online">Online</a><a href="/about">About</a><a href="/contact">Contact</a>
-        <a href="/contact#demo" class="btn btn-small">Book a demo</a>
+        <a href="/contact#demo" class="btn btn-small">Request a demo</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="page-head">
       <div class="container">
-        <p class="eyebrow">Payments</p>
-        <h1>Pay a quote or invoice.</h1>
-        <p class="lead">Pay ElaraRise for a quote or invoice we have sent you, online by UPI, card or net banking.</p>
+        <h1>Pay a quote or invoice</h1>
+        <p class="lead">Payment options for a quote or invoice issued by ElaraRise.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container contact pay-layout">
-        <div class="offices">
-          <div class="card reveal">
-            <h3>How it works</h3>
-            <ol class="steps">
-              <li>Enter the quote or invoice number and the email address we sent it to.</li>
-              <li>Check the amount. It is the total on your quote, including GST.</li>
-              <li>Pay on our payment provider&rsquo;s secure page. ElaraRise never sees your card number, CVV, UPI PIN or bank password.</li>
-              <li>You see the result here. We give you access within 1 working day of payment, as our <a href="/delivery">Delivery Policy</a> says.</li>
-            </ol>
-          </div>
-          <div class="card reveal">
-            <p><strong>No quote yet?</strong> <a href="/contact#demo">Book a demo</a> and we will send one.</p>
-            <p><strong>Refunds and cancellation:</strong> see our <a href="/refund">Cancellation and Refund Policy</a>.</p>
-            <p><strong>Help with a payment:</strong> <a href="mailto:info@elararise.in?subject=Payment%20help">info@elararise.in</a> &middot; <a href="tel:+918696224499">+91 86962 24499</a></p>
-            <p class="small">This page is for paying ElaraRise for our own services. To take payments from your customers at your counter, see <a href="/payments">ElaraRise Payments</a>. We will never ask for your OTP, PIN or password.</p>
-          </div>
-        </div>
-
         <div>
           <div class="card notice pay-closed" id="pay-closed" hidden>
-            <h3>Online payment opens soon</h3>
+            <h2>Online payment opens soon</h2>
             <p>To pay a quote now, write to <a href="mailto:info@elararise.in?subject=Payment">info@elararise.in</a> or call <a href="tel:+918696224499">+91 86962 24499</a> with your quote number.</p>
           </div>
 
           <noscript>
             <div class="card notice">
-              <p>Online payment needs JavaScript. Please turn it on, or write to <a href="mailto:info@elararise.in?subject=Payment">info@elararise.in</a> with your quote number.</p>
+              <p><a href="mailto:info@elararise.in?subject=Payment">Ask us how to pay by email</a>. Include your quote number.</p>
             </div>
           </noscript>
 
-          <form class="card form" id="pay-lookup" data-api="" novalidate>
-            <h3>Find your quote</h3>
+          <form class="card form" id="pay-lookup" data-api="" novalidate hidden>
+            <h2>Find your quote</h2>
             <label>Quote or invoice number<input type="text" name="quoteNumber" autocomplete="off" inputmode="text" maxlength="40" required /></label>
             <label>Email address on the quote<input type="email" name="email" autocomplete="email" required /></label>
             <button type="submit" class="btn">Find quote</button>
@@ -75,7 +54,7 @@
           </form>
 
           <div class="card form pay-summary" id="pay-summary" hidden>
-            <h3>Check and pay</h3>
+            <h2 tabindex="-1">Check and pay</h2>
             <dl class="facts">
               <dt>Quote</dt><dd data-field="quoteNumber"></dd>
               <dt>For</dt><dd data-field="description"></dd>
@@ -88,6 +67,24 @@
             <p class="form-note" aria-live="polite"></p>
           </div>
         </div>
+
+        <div class="offices">
+          <div class="card">
+            <h2>How it works</h2>
+            <ol class="steps">
+              <li>Enter the quote or invoice number and the email address we sent it to.</li>
+              <li>Check the amount. It is the total on your quote, including GST.</li>
+              <li>Pay on our payment provider&rsquo;s secure page. ElaraRise never sees your card number, CVV, UPI PIN or bank password.</li>
+              <li>You see the result here. We give you access within 1 working day of payment, as our <a href="/delivery">Delivery Policy</a> says.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <p><strong>Need a quote?</strong> <a href="/contact#demo">Contact us with your requirements</a>.</p>
+            <p><strong>Refunds and cancellation:</strong> see our <a href="/refund">Cancellation and Refund Policy</a>.</p>
+            <p><strong>Help with a payment:</strong> <a href="mailto:info@elararise.in?subject=Payment%20help">info@elararise.in</a> &middot; <a href="tel:+918696224499">+91 86962 24499</a></p>
+            <p class="small">This page is for paying ElaraRise for our own services. To take payments from your customers at your counter, see <a href="/payments">ElaraRise Payments</a>. We will never ask for your OTP, PIN or password.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -97,25 +94,25 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="/" class="logo" aria-label="ElaraRise home"><span class="sun" aria-hidden="true"></span><span class="logo-text">ElaraRise</span></a>
-          <p>Billing, payments and a second pair of eyes for shops and restaurants in India and East Africa. Built in Nellore.</p>
+          <p>Software for shops and restaurants. Built in Nellore, Andhra Pradesh.</p>
         </div>
         <nav class="footer-col" aria-label="Products">
-          <h4>Products</h4>
+          <h2>Products</h2>
           <a href="/pos">ElaraRise POS</a><a href="/payments">Payments</a><a href="/vision-ai">Vision AI</a><a href="/documents">Documents</a><a href="/online">ElaraRise Online</a>
         </nav>
         <nav class="footer-col" aria-label="Company">
-          <h4>Company</h4>
+          <h2>Company</h2>
           <a href="/about">About us</a><a href="/contact">Contact</a><a href="/payments#partners">For payment partners</a><a href="/pay">Pay a quote</a><a href="/grievance">Grievance redressal</a><a href="/grievance#report">Report a concern</a>
         </nav>
         <nav class="footer-col" aria-label="Policies">
-          <h4>Policies</h4>
+          <h2>Policies</h2>
           <a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/refund">Cancellation and Refunds</a><a href="/delivery">Delivery Policy</a>
         </nav>
       </div>
       <div class="footer-legal">
         <p><strong>ElaraRise Technologies Private Limited</strong><span class="sep">|</span>D. No. 26-2-809, Chandra Mouli Nagar 11th Street, Vedayapalem, Nellore, Andhra Pradesh 524004, India</p>
         <p>CIN U62013AP2026PTC123610<span class="sep">|</span>GSTIN 37AAJCE4471B1ZR<span class="sep">|</span>Udyam UDYAM-AP-08-0109232<span class="sep">|</span>DPIIT-recognised startup</p>
-        <p><a href="tel:+918696224499">+91 86962 24499</a><span class="sep">|</span><a href="mailto:info@elararise.in">info@elararise.in</a><span class="sep">|</span>&copy; 2026 ElaraRise Technologies Private Limited. All rights reserved.<span class="sep">|</span>Website version 2.5, updated 19 December 2026</p>
+        <p><a href="tel:+918696224499">+91 86962 24499</a><span class="sep">|</span><a href="mailto:info@elararise.in">info@elararise.in</a><span class="sep">|</span>&copy; 2026 ElaraRise Technologies Private Limited. All rights reserved.</p>
       </div>
     </div>
   </footer>

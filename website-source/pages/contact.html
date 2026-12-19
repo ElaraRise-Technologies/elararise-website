@@ -3,20 +3,19 @@ description: Call, email or book a demo with ElaraRise. Offices in Nellore, Indi
 ---
 
 ---
-<main>
+<main id="main-content" tabindex="-1">
     <section class="page-head">
       <div class="container">
-        <p class="eyebrow">Contact</p>
-        <h1>Talk to us.</h1>
-        <p class="lead">Offices in India and Tanzania. Call, write, or book a demo.</p>
+        <h1>Contact ElaraRise</h1>
+        <p class="lead">Call or email our India or Tanzania office, or request a demo.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container contact">
         <div class="offices">
-          <div class="card office reveal">
-            <h3>India <span class="tag">Head office</span></h3>
+          <div class="card office">
+            <h2>India head office</h2>
             <dl>
               <dt>Company</dt><dd>{{legalName}}</dd>
               <dt>Address</dt><dd>{{address}}</dd>
@@ -26,8 +25,8 @@ description: Call, email or book a demo with ElaraRise. Offices in Nellore, Indi
               <dt>Registration</dt><dd>CIN {{cin}} &middot; GSTIN {{gstin}}</dd>
             </dl>
           </div>
-          <div class="card office reveal">
-            <h3>Tanzania</h3>
+          <div class="card office">
+            <h2>Tanzania office</h2>
             <dl>
               <dt>Company</dt><dd>DSM IoT and ICT Company Limited (BRELA No. 190321487)</dd>
               <dt>Contact</dt><dd>{{tzContact}}, Operations Director</dd>
@@ -35,9 +34,10 @@ description: Call, email or book a demo with ElaraRise. Offices in Nellore, Indi
               <dt>Phone</dt><dd><a href="tel:{{tzPhoneLink}}">{{tzPhone}}</a></dd>
             </dl>
           </div>
-          <div class="card reveal">
+          <div class="card">
             <p><strong>Payment partnerships:</strong> <a href="mailto:{{email}}?subject=Payment%20partnership">{{email}}</a> &middot; <a href="/payments#partners">how we work with banks</a></p>
-            <p><strong>Pay a quote or invoice:</strong> <a href="/pay">pay online</a> by UPI, card or net banking</p>
+            <p><strong>Pricing:</strong> We provide a written quote before you buy. GST is shown on the tax invoice.</p>
+            <p><strong>Quote or invoice:</strong> <a href="/pay">See payment options</a></p>
             <p><strong>Careers:</strong> <a href="mailto:{{email}}?subject=Careers">{{email}}</a> with &ldquo;Careers&rdquo; in the subject</p>
             <p><strong>Privacy:</strong> <a href="mailto:privacy@elararise.in">privacy@elararise.in</a></p>
             <p><strong>Complaints:</strong> <a href="/grievance">Grievance Officer and response times</a></p>
@@ -45,39 +45,42 @@ description: Call, email or book a demo with ElaraRise. Offices in Nellore, Indi
           </div>
         </div>
 
-        <form class="card form" id="demo" novalidate>
-          <h3>Book a demo</h3>
-          <p class="small">Tell us about your business and we will plan the walkthrough around it.</p>
-          <label>Name<input type="text" name="name" autocomplete="name" required /></label>
-          <label>Phone<input type="tel" name="phone" autocomplete="tel" /></label>
-          <label>Email<input type="email" name="email" autocomplete="email" required /></label>
-          <label>Interested in
-            <select name="interest">
-              <option value="pos">ElaraRise POS (pilot list, launching 2027)</option>
-              <option value="vision">ElaraRise Vision AI (pilot list, launching 2027)</option>
-              <option value="documents">ElaraRise Documents (pilot list, launching 2027)</option>
-              <option value="online">ElaraRise Online (waiting list)</option>
-              <option value="partner">Partnership (bank or payment provider)</option>
-              <option value="other">Something else</option>
-            </select>
-          </label>
-          <label>Business type
-            <select name="business">
-              <option>Supermarket or grocery</option>
-              <option>Fruit and vegetable store</option>
-              <option>Quick-service restaurant or caf&eacute;</option>
-              <option>Bakery or sweet shop</option>
-              <option>Gas cylinder or bottle distributor</option>
-              <option>Multi-branch or franchise brand</option>
-              <option>Other</option>
-            </select>
-          </label>
-          <label>A few words about your business<textarea name="message" rows="4" required></textarea></label>
-          <label class="check"><input type="checkbox" name="offers" value="yes" /> Send me news and offers from ElaraRise (optional)</label>
-          <p class="small">We use these details only to reply to you. See our <a href="/privacy">Privacy Policy</a>.</p>
-          <button type="submit" class="btn">Send request</button>
-          <p class="form-note" aria-live="polite"></p>
-        </form>
+        <div id="demo">
+          <form class="card form" id="demo-form" data-email="{{email}}" novalidate hidden>
+            <h2>Request a demo</h2>
+            <p class="small">This form opens an email draft for you to send.</p>
+            <label>Name (required)<input type="text" name="name" autocomplete="name" required /></label>
+            <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" /></label>
+            <label>Email (required)<input type="email" name="email" autocomplete="email" required /></label>
+            <label>Interested in
+              <select name="interest">
+                <option value="pos">ElaraRise POS (pilot list, launching 2027)</option>
+                <option value="vision">ElaraRise Vision AI (pilot list, launching 2027)</option>
+                <option value="documents">ElaraRise Documents (pilot list, launching 2027)</option>
+                <option value="online">ElaraRise Online (waiting list)</option>
+                <option value="partner">Partnership (bank or payment provider)</option>
+                <option value="other">Something else</option>
+              </select>
+            </label>
+            <label>Business type
+              <select name="business">
+                <option>Supermarket or grocery</option>
+                <option>Fruit and vegetable store</option>
+                <option>Quick-service restaurant or caf&eacute;</option>
+                <option>Bakery or sweet shop</option>
+                <option>Gas cylinder or bottle distributor</option>
+                <option>Multi-branch or franchise brand</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>A few words about your business (required)<textarea name="message" rows="4" required></textarea></label>
+            <label class="check"><input type="checkbox" name="offers" value="yes" /> Send me news and offers from ElaraRise (optional)</label>
+            <p class="small">We use these details to respond to your request and send offers if you opt in. See our <a href="/privacy">Privacy Policy</a>.</p>
+            <button type="submit" class="btn">Open email draft</button>
+            <p class="form-note" aria-live="polite"></p>
+          </form>
+          <noscript><p><a href="mailto:{{email}}?subject=Demo%20request">Request a demo by email</a>.</p></noscript>
+        </div>
       </div>
     </section>
   </main>

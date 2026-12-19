@@ -183,7 +183,7 @@ p { margin: 0 0 1em; }
 .group-title:first-of-type { margin-top: 0; }
 /* Team cards: same-size portraits on one warm background */
 .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
-.member { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 1px 2px rgba(12,79,62,.06), 0 8px 24px rgba(12,79,62,.07); transition: transform .25s ease, box-shadow .25s ease; }
+.member { background: #fff; border-radius: 18px; overflow: hidden; border-top: 4px solid var(--gold); box-shadow: 0 1px 2px rgba(12,79,62,.06), 0 8px 24px rgba(12,79,62,.07); transition: transform .25s ease, box-shadow .25s ease; }
 .member:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .member-photo { position: relative; aspect-ratio: 1 / 1; background: linear-gradient(160deg, #f7f1e6 0%, #efe4d0 100%); overflow: hidden; }
 .member-photo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, var(--green), var(--gold)); }
@@ -195,10 +195,10 @@ p { margin: 0 0 1em; }
 .member-body p { font-size: .93rem; margin: 0 0 .5em; }
 .member-body .qual { color: var(--muted); font-size: .85rem; margin: 0; }
 @media (max-width: 640px) {
-  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .team-grid { grid-template-columns: 1fr; gap: 14px; }
   .member-body { padding: 12px 12px 16px; }
   .member-body h4 { font-size: 1rem; }
-  .member-body .role, .member-body p, .member-body .qual { font-size: .8rem; }
+  .member-body .role, .member-body p, .member-body .qual { font-size: .88rem; }
 }
 .person {
   display: flex; gap: 22px; align-items: flex-start; background: var(--paper); padding: 28px; border-radius: var(--radius);

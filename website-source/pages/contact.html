@@ -1,0 +1,82 @@
+title: Contact ElaraRise
+description: Call, email or book a demo with ElaraRise. Offices in Nellore, India and Dar es Salaam, Tanzania; support hours and contacts.
+---
+
+---
+<main>
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Contact</p>
+        <h1>Talk to us.</h1>
+        <p class="lead">Offices in India and Tanzania. Call, write, or book a demo.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact">
+        <div class="offices">
+          <div class="card office reveal">
+            <h3>India <span class="tag">Head office</span></h3>
+            <dl>
+              <dt>Company</dt><dd>{{legalName}}</dd>
+              <dt>Address</dt><dd>{{address}}</dd>
+              <dt>Phone</dt><dd><a href="tel:{{phoneLink}}">{{phone}}</a></dd>
+              <dt>Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd>
+              <dt>Hours</dt><dd>Mon&ndash;Fri 9:00 AM &ndash; 6:00 PM, Sat 9:00 AM &ndash; 1:00 PM (IST)</dd>
+              <dt>Registration</dt><dd>CIN {{cin}} &middot; GSTIN {{gstin}}</dd>
+            </dl>
+          </div>
+          <div class="card office reveal">
+            <h3>Tanzania</h3>
+            <dl>
+              <dt>Company</dt><dd>DSM IoT and ICT Company Limited (BRELA No. 190321487)</dd>
+              <dt>Contact</dt><dd>{{tzContact}}, Operations Director</dd>
+              <dt>Address</dt><dd>Dar es Salaam, United Republic of Tanzania</dd>
+              <dt>Phone</dt><dd><a href="tel:{{tzPhoneLink}}">{{tzPhone}}</a></dd>
+            </dl>
+          </div>
+          <div class="card reveal">
+            <p><strong>Payment partnerships:</strong> <a href="mailto:{{email}}?subject=Payment%20partnership">{{email}}</a> &middot; <a href="/payments#partners">how we work with banks</a></p>
+            <p><strong>Careers:</strong> <a href="mailto:{{email}}?subject=Careers">{{email}}</a> with &ldquo;Careers&rdquo; in the subject</p>
+            <p><strong>Privacy:</strong> <a href="mailto:privacy@elararise.in">privacy@elararise.in</a></p>
+            <p><strong>Complaints:</strong> <a href="/grievance">Grievance Officer and response times</a></p>
+            <p class="small">We reply to support requests within 4 working hours. We will never ask for your OTP, PIN or password.</p>
+          </div>
+        </div>
+
+        <form class="card form" id="demo" novalidate>
+          <h3>Book a demo</h3>
+          <p class="small">Tell us about your business and we will plan the walkthrough around it.</p>
+          <label>Name<input type="text" name="name" autocomplete="name" required /></label>
+          <label>Phone<input type="tel" name="phone" autocomplete="tel" /></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+          <label>Interested in
+            <select name="interest">
+              <option value="pos">ElaraRise POS (pilot list, launching 2027)</option>
+              <option value="vision">ElaraRise Vision AI (pilot list, launching 2027)</option>
+              <option value="documents">ElaraRise Documents (pilot list, launching 2027)</option>
+              <option value="online">ElaraRise Online (waiting list)</option>
+              <option value="partner">Partnership (bank or payment provider)</option>
+              <option value="other">Something else</option>
+            </select>
+          </label>
+          <label>Business type
+            <select name="business">
+              <option>Supermarket or grocery</option>
+              <option>Fruit and vegetable store</option>
+              <option>Quick-service restaurant or caf&eacute;</option>
+              <option>Bakery or sweet shop</option>
+              <option>Gas cylinder or bottle distributor</option>
+              <option>Multi-branch or franchise brand</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>A few words about your business<textarea name="message" rows="4" required></textarea></label>
+          <label class="check"><input type="checkbox" name="offers" value="yes" /> Send me news and offers from ElaraRise (optional)</label>
+          <p class="small">We use these details only to reply to you. See our <a href="/privacy">Privacy Policy</a>.</p>
+          <button type="submit" class="btn">Send request</button>
+          <p class="form-note" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>

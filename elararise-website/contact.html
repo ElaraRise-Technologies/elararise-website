@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact ElaraRise</title>
+  <meta name="description" content="Call, email or book a demo with ElaraRise. Offices in Nellore, India and Dar es Salaam, Tanzania; support hours and contacts." />
+  <meta name="theme-color" content="#0C4F3E" />
+  
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,800;1,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="/" class="logo" aria-label="ElaraRise home"><span class="sun" aria-hidden="true"></span><span class="logo-text">ElaraRise</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav" aria-label="Main">
+        <a href="/pos">POS</a><a href="/payments">Payments</a><a href="/vision-ai">Vision AI</a><a href="/documents">Documents</a><a href="/online">Online</a><a href="/about">About</a><a href="/contact">Contact</a>
+        <a href="/contact#demo" class="btn btn-small">Book a demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Contact</p>
+        <h1>Talk to us.</h1>
+        <p class="lead">Offices in India and Tanzania. Call, write, or book a demo.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact">
+        <div class="offices">
+          <div class="card office reveal">
+            <h3>India <span class="tag">Head office</span></h3>
+            <dl>
+              <dt>Company</dt><dd>ElaraRise Technologies Private Limited</dd>
+              <dt>Address</dt><dd>D. No. 26-2-809, Chandra Mouli Nagar 11th Street, Vedayapalem, Nellore, Andhra Pradesh 524004, India</dd>
+              <dt>Phone</dt><dd><a href="tel:+918696224499">+91 86962 24499</a></dd>
+              <dt>Email</dt><dd><a href="mailto:info@elararise.in">info@elararise.in</a></dd>
+              <dt>Hours</dt><dd>Mon&ndash;Fri 9:00 AM &ndash; 6:00 PM, Sat 9:00 AM &ndash; 1:00 PM (IST)</dd>
+              <dt>Registration</dt><dd>CIN U62013AP2026PTC123610 &middot; GSTIN 37AAJCE4471B1ZR</dd>
+            </dl>
+          </div>
+          <div class="card office reveal">
+            <h3>Tanzania</h3>
+            <dl>
+              <dt>Company</dt><dd>DSM IoT and ICT Company Limited (BRELA No. 190321487)</dd>
+              <dt>Contact</dt><dd>Hadi Raza, Operations Director</dd>
+              <dt>Address</dt><dd>Dar es Salaam, United Republic of Tanzania</dd>
+              <dt>Phone</dt><dd><a href="tel:+255672450450">+255 672 450 450</a></dd>
+            </dl>
+          </div>
+          <div class="card reveal">
+            <p><strong>Payment partnerships:</strong> <a href="mailto:info@elararise.in?subject=Payment%20partnership">info@elararise.in</a> &middot; <a href="/payments#partners">how we work with banks</a></p>
+            <p><strong>Careers:</strong> <a href="mailto:info@elararise.in?subject=Careers">info@elararise.in</a> with &ldquo;Careers&rdquo; in the subject</p>
+            <p><strong>Privacy:</strong> <a href="mailto:privacy@elararise.in">privacy@elararise.in</a></p>
+            <p><strong>Complaints:</strong> <a href="/grievance">Grievance Officer and response times</a></p>
+            <p class="small">We reply to support requests within 4 working hours. We will never ask for your OTP, PIN or password.</p>
+          </div>
+        </div>
+
+        <form class="card form" id="demo" novalidate>
+          <h3>Book a demo</h3>
+          <p class="small">Tell us about your business and we will plan the walkthrough around it.</p>
+          <label>Name<input type="text" name="name" autocomplete="name" required /></label>
+          <label>Phone<input type="tel" name="phone" autocomplete="tel" /></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+          <label>Interested in
+            <select name="interest">
+              <option value="pos">ElaraRise POS (pilot list, launching 2027)</option>
+              <option value="vision">ElaraRise Vision AI (pilot list, launching 2027)</option>
+              <option value="documents">ElaraRise Documents (pilot list, launching 2027)</option>
+              <option value="online">ElaraRise Online (waiting list)</option>
+              <option value="partner">Partnership (bank or payment provider)</option>
+              <option value="other">Something else</option>
+            </select>
+          </label>
+          <label>Business type
+            <select name="business">
+              <option>Supermarket or grocery</option>
+              <option>Fruit and vegetable store</option>
+              <option>Quick-service restaurant or caf&eacute;</option>
+              <option>Bakery or sweet shop</option>
+              <option>Gas cylinder or bottle distributor</option>
+              <option>Multi-branch or franchise brand</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>A few words about your business<textarea name="message" rows="4" required></textarea></label>
+          <label class="check"><input type="checkbox" name="offers" value="yes" /> Send me news and offers from ElaraRise (optional)</label>
+          <p class="small">We use these details only to reply to you. See our <a href="/privacy">Privacy Policy</a>.</p>
+          <button type="submit" class="btn">Send request</button>
+          <p class="form-note" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="logo" aria-label="ElaraRise home"><span class="sun" aria-hidden="true"></span><span class="logo-text">ElaraRise</span></a>
+          <p>Billing, payments and a second pair of eyes for shops and restaurants in India and East Africa. Built in Nellore.</p>
+        </div>
+        <nav class="footer-col" aria-label="Products">
+          <h4>Products</h4>
+          <a href="/pos">ElaraRise POS</a><a href="/payments">Payments</a><a href="/vision-ai">Vision AI</a><a href="/documents">Documents</a><a href="/online">ElaraRise Online</a>
+        </nav>
+        <nav class="footer-col" aria-label="Company">
+          <h4>Company</h4>
+          <a href="/about">About us</a><a href="/contact">Contact</a><a href="/payments#partners">For payment partners</a><a href="/grievance">Grievance redressal</a><a href="/grievance#report">Report a concern</a>
+        </nav>
+        <nav class="footer-col" aria-label="Policies">
+          <h4>Policies</h4>
+          <a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/refund">Cancellation and Refunds</a><a href="/delivery">Delivery Policy</a>
+        </nav>
+      </div>
+      <div class="footer-legal">
+        <p><strong>ElaraRise Technologies Private Limited</strong><span class="sep">|</span>D. No. 26-2-809, Chandra Mouli Nagar 11th Street, Vedayapalem, Nellore, Andhra Pradesh 524004, India</p>
+        <p>CIN U62013AP2026PTC123610<span class="sep">|</span>GSTIN 37AAJCE4471B1ZR<span class="sep">|</span>Udyam UDYAM-AP-08-0109232<span class="sep">|</span>DPIIT-recognised startup</p>
+        <p><a href="tel:+918696224499">+91 86962 24499</a><span class="sep">|</span><a href="mailto:info@elararise.in">info@elararise.in</a><span class="sep">|</span>&copy; 2026 ElaraRise Technologies Private Limited. All rights reserved.<span class="sep">|</span>Website version 2.2, updated 19 December 2026</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/script.js"></script>
+</body>
+</html>

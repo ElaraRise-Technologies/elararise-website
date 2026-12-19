@@ -1,6 +1,6 @@
 # ElaraRise website: handover to developers
 
-Version 2.3, built 19 December 2026 (2.2 plus a "Pay a quote" page, below). POS, Payments, Vision AI and Documents are marked "Launching 2027" with a pilot list; ElaraRise Online is "Coming 2028". Remove those labels in `website-source/pages/` when each product goes live, and raise the version. Plain HTML, CSS and JavaScript with no server code, hosted on Azure Static Web Apps (Free plan).
+Version 2.4, built 19 December 2026 (2.2 plus a "Pay a quote" page, below; main address `elararise.in`). POS, Payments, Vision AI and Documents are marked "Launching 2027" with a pilot list; ElaraRise Online is "Coming 2028". Remove those labels in `website-source/pages/` when each product goes live, and raise the version. Plain HTML, CSS and JavaScript with no server code, hosted on Azure Static Web Apps (Free plan).
 
 ## What you are getting
 
@@ -11,12 +11,16 @@ Version 2.3, built 19 December 2026 (2.2 plus a "Pay a quote" page, below). POS,
 | `serve.ps1` | Local preview on http://localhost:8765, with clean URLs and the same security headers Azure sends (except HSTS). |
 | `HOSTING-ON-AZURE.md` | Step-by-step Azure setup, DNS, and the checklist for bank and Meta applications. |
 
+## Hosting now: GitHub Pages (interim)
+
+Until the Azure Static Web App exists, `.github/workflows/pages.yml` publishes `elararise-website/` to GitHub Pages at `https://elararise.in` on every push to `main` that changes it. GitHub Pages cannot send the security headers in `staticwebapp.config.json`, so the security-headers check below only passes on Azure.
+
 ## Hosting steps
 
 1. **Delete `elararise-website/src/`.** It holds three empty files that aren't part of the site.
 2. Create a private GitHub repository with both `elararise-website/` and `website-source/`.
 3. Create an Azure Static Web App: **Free** plan, Build preset **Custom**, App location `/elararise-website`, Api and Output location empty.
-4. Add the custom domains `www.elararise.in` (CNAME) and `elararise.in` (TXT validation, then ALIAS or forwarding). Make `www` the main address: `sitemap.xml`, `robots.txt` and the canonical tag all use `https://www.elararise.in`.
+4. Add the custom domains `www.elararise.in` (CNAME) and `elararise.in` (TXT validation, then an ALIAS, ANAME or flattened CNAME record; not forwarding, because it is the main address). Make `elararise.in` (without www) the main address and send `www` to it: `sitemap.xml`, `robots.txt` and the canonical tag all use `https://elararise.in` (decided 19 December 2026).
 5. **Don't touch the MX records**, so company email keeps working.
 
 ## Check after it's live
@@ -25,8 +29,8 @@ Version 2.3, built 19 December 2026 (2.2 plus a "Pay a quote" page, below). POS,
 - [ ] `/anything-wrong` shows the ElaraRise 404 page with status 404.
 - [ ] https://securityheaders.com gives grade A. The headers are in `static/staticwebapp.config.json`.
 - [ ] The browser console shows no Content-Security-Policy errors. This was tested locally with the same policy, and none appeared.
-- [ ] Footer shows "Website version 2.3".
-- [ ] Submit `https://www.elararise.in/sitemap.xml` in Google Search Console.
+- [ ] Footer shows "Website version 2.4".
+- [ ] Submit `https://elararise.in/sitemap.xml` in Google Search Console.
 
 ## Must be true before banks or Meta review the site
 

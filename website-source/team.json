@@ -1,0 +1,67 @@
+{
+  "groups": [
+    {
+      "title": "Directors",
+      "people": [
+        {
+          "name": "Shaik Nagoor",
+          "photo": "shaik-nagoor.jpg",
+          "face": [375, 262, 300],
+          "role": "Director",
+          "about": "Leads the company, customers and partnerships.",
+          "qualification": "M.Com, SV University, Tirupati"
+        },
+        {
+          "name": "Shaik Maimoon",
+          "photo": "shaik-maimoon.jpg",
+          "face": [200, 150, 185],
+          "role": "Director and Chief Technology Officer",
+          "about": "Leads technology and Vision AI.",
+          "qualification": "B.Tech CSE (AI/ML), GITAM; M.Tech CSE (AI/ML), JAIN University (2025–present)"
+        }
+      ]
+    },
+    {
+      "title": "Engineering",
+      "people": [
+        {
+          "name": "C. Supraja Reddy",
+          "photo": "supraja-reddy.jpg",
+          "face": [352, 215, 210],
+          "role": "Vision AI Engineer",
+          "about": "",
+          "qualification": "B.Tech CSE (AI/ML) 2025, GITAM"
+        },
+        {
+          "name": "Lakshmaiah Kolli",
+          "photo": "lakshmaiah-kolli.jpg",
+          "face": [365, 210, 310],
+          "role": "Senior Backend Developer",
+          "about": "",
+          "qualification": "B.Sc 2021, Vikrama Simhapuri University, Nellore"
+        },
+        {
+          "name": "Farook Sayed",
+          "photo": "farook-sayed.jpg",
+          "face": [390, 200, 260],
+          "role": "AI Specialist",
+          "about": "",
+          "qualification": "M.S. ECE, CU Boulder (2024–2027); B.Tech EEE, JNTU Anantapur"
+        }
+      ]
+    },
+    {
+      "title": "Operations and oversight",
+      "people": [
+        {
+          "name": "Hadi Raza",
+          "photo": "hadi-raza.jpg",
+          "face": [545, 375, 460],
+          "role": "Operations Director, Tanzania",
+          "about": "Leads our operations in Tanzania through DSM IoT and ICT Company Limited, Dar es Salaam.",
+          "qualification": "Bachelor of Commerce, University of Karachi"
+        }
+      ]
+    }
+  ]
+}

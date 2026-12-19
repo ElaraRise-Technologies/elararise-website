@@ -1,0 +1,31 @@
+{
+  "routes": [
+    { "route": "/pos", "rewrite": "/pos.html" },
+    { "route": "/payments", "rewrite": "/payments.html" },
+    { "route": "/vision-ai", "rewrite": "/vision-ai.html" },
+    { "route": "/documents", "rewrite": "/documents.html" },
+    { "route": "/online", "rewrite": "/online.html" },
+    { "route": "/about", "rewrite": "/about.html" },
+    { "route": "/contact", "rewrite": "/contact.html" },
+    { "route": "/privacy", "rewrite": "/privacy.html" },
+    { "route": "/terms", "rewrite": "/terms.html" },
+    { "route": "/refund", "rewrite": "/refund.html" },
+    { "route": "/delivery", "rewrite": "/delivery.html" },
+    { "route": "/grievance", "rewrite": "/grievance.html" },
+    { "route": "/pay", "rewrite": "/pay.html" },
+    { "route": "/pay/status", "rewrite": "/pay-status.html", "headers": { "cache-control": "no-store" } },
+    { "route": "/images/*", "headers": { "cache-control": "public, max-age=604800" } }
+  ],
+  "responseOverrides": {
+    "404": { "rewrite": "/404.html", "statusCode": 404 }
+  },
+  "globalHeaders": {
+    "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'; upgrade-insecure-requests",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()"
+  },
+  "mimeTypes": { ".json": "application/json", ".xml": "application/xml", ".txt": "text/plain" }
+}

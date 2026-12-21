@@ -5,6 +5,7 @@
     { "route": "/vision-ai", "rewrite": "/vision-ai.html" },
     { "route": "/documents", "rewrite": "/documents.html" },
     { "route": "/online", "rewrite": "/online.html" },
+    { "route": "/academy", "rewrite": "/academy.html" },
     { "route": "/about", "rewrite": "/about.html" },
     { "route": "/contact", "rewrite": "/contact.html" },
     { "route": "/privacy", "rewrite": "/privacy.html" },

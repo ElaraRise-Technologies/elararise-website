@@ -363,20 +363,6 @@ p { margin: 0 0 1em; }
 @media (max-width: 860px) {
   body { font-size: 16px; }
   .section { padding: 64px 0; }
-  .nav-toggle { display: block; }
-  .nav {
-    position: absolute; top: 74px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
-    background: var(--cream); border-bottom: 1px solid var(--line); max-height: 0; overflow: hidden; visibility: hidden; transition: max-height .35s ease;
-  }
-  .nav.open {
-    max-height: 480px;
-    max-height: min(480px, calc(100vh - 74px));
-    max-height: min(480px, calc(100dvh - 74px));
-    overflow-y: auto; visibility: visible;
-  }
-  .nav a { padding: 14px 24px; }
-  .nav a:not(.btn)::after { display: none; }
-  .nav .btn { margin: 8px 24px 18px; text-align: center; }
 }
 @media (max-width: 640px) {
   .grid-2, .grid-3, .grid-4, .features { grid-template-columns: 1fr; }
@@ -421,6 +407,21 @@ p { margin: 0 0 1em; }
 .theme-toggle svg { display: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .theme-toggle[data-mode="auto"] .i-auto, .theme-toggle[data-mode="light"] .i-sun, .theme-toggle[data-mode="dark"] .i-moon { display: block; }
 .nav-toggle { order: 3; }
-@media (max-width: 860px) {
+/* Eight menu links do not fit beside the logo, the theme button and "Book a demo" below 1100px, so the phone menu starts there. */
+@media (max-width: 1100px) {
+  .nav-toggle { display: block; }
+  .nav {
+    position: absolute; top: 74px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--cream); border-bottom: 1px solid var(--line); max-height: 0; overflow: hidden; visibility: hidden; transition: max-height .35s ease;
+  }
+  .nav.open {
+    max-height: 480px;
+    max-height: min(480px, calc(100vh - 74px));
+    max-height: min(480px, calc(100dvh - 74px));
+    overflow-y: auto; visibility: visible;
+  }
+  .nav a { padding: 14px 24px; }
+  .nav a:not(.btn)::after { display: none; }
+  .nav .btn { margin: 8px 24px 18px; text-align: center; }
   .theme-toggle { margin-left: auto; margin-right: 6px; }
 }

@@ -299,6 +299,11 @@ p { margin: 0 0 1em; }
 .footer-legal strong { color: #fff; font-weight: 600; }
 .footer-legal a { color: #e4eee9; }
 .footer-legal .sep { opacity: .45; margin: 0 6px; }
+.footer-social { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 10px; }
+.footer-social a { display: inline-flex; align-items: center; gap: 7px; color: #e4eee9; text-decoration: none; font: 500 .88rem var(--font-head); padding: 4px 0; }
+.footer-social a:hover { color: var(--gold); }
+.footer-social svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+@media (max-width: 640px) { .footer-social { padding-right: 64px; } }
 
 /* Notices and steps */
 .notice {

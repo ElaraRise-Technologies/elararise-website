@@ -113,6 +113,16 @@ if ($api) {
   }
 } else { "payments API not set: /pay shows 'Online payment opens soon'" }
 
+# 6. Theme: the dark palette is written twice in styles.css (device setting, and the visitor's manual choice).
+#    The two copies must be identical, or the site would look different in the two cases.
+$cssText = Read-Utf8 (Join-Path $src "static\styles.css")
+$auto = [regex]::Match($cssText, '@media \(prefers-color-scheme: dark\) \{\s*:root:not\(\[data-theme="light"\]\) \{(?<b>[^}]*)\}')
+$manual = [regex]::Match($cssText, ':root\[data-theme="dark"\] \{(?<b>[^}]*)\}')
+if (-not $auto.Success -or -not $manual.Success) { $problems += "styles.css: could not find both dark theme blocks" }
+elseif (($auto.Groups["b"].Value -replace '\s+', ' ').Trim() -ne ($manual.Groups["b"].Value -replace '\s+', ' ').Trim()) {
+  $problems += "styles.css: the two dark theme blocks differ. Change both."
+}
+
 ""
 "Built version $($site.version) ($($values.updated)) into $Out"
 if ($problems.Count) { "PROBLEMS:"; $problems; exit 1 }

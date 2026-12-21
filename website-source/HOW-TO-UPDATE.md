@@ -22,7 +22,8 @@ Make changes **here, in `website-source`**, never in `elararise-website`. `elara
 | Text of a page | `pages\<page>.html` | `pages\pos.html` for the POS page |
 | Page title and Google description | First two lines of the page file | `title:` and `description:` |
 | Menu or footer links | `layout.html` | Shared by every page |
-| Colours, spacing, fonts | `static\styles.css` | |
+| Colours, spacing, fonts | `static\styles.css` | The dark theme colours are written twice (device setting and manual choice). Change both; the build stops if they differ |
+| Light and dark theme toggle | `layout.html`, `static\theme.js`, end of `static\script.js` | Automatic follows the device; the visitor's choice is kept in their browser only |
 | Contact form behaviour | `static\script.js` | |
 | Azure addresses and security headers | `static\staticwebapp.config.json` | |
 | Turn on online payment of quotes (`/pay`) | `site.json` → `"paymentsApi"` | See "Online payment" below |

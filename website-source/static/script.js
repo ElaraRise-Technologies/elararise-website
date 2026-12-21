@@ -72,3 +72,43 @@ document.addEventListener("DOMContentLoaded", () => {
     form.hidden = false;
   }
 });
+
+// Theme: Automatic (follows the device setting), Light or Dark. The choice is kept in this browser only.
+(() => {
+  const root = document.documentElement;
+  const button = document.querySelector(".theme-toggle");
+  if (!button) return;
+  const KEY = "er-theme";
+  const ORDER = ["auto", "light", "dark"];
+  const NAME = { auto: "automatic", light: "light", dark: "dark" };
+  const BROWSER_BAR = { light: "#0C4F3E", dark: "#0F1A17" };
+  const metas = Array.from(document.querySelectorAll('meta[name="theme-color"]'));
+  const originals = metas.map((m) => m.content);
+  const status = document.getElementById("theme-status");
+
+  const saved = () => {
+    try { const v = localStorage.getItem(KEY); return v === "light" || v === "dark" ? v : "auto"; } catch { return "auto"; }
+  };
+  const save = (mode) => {
+    try { if (mode === "auto") localStorage.removeItem(KEY); else localStorage.setItem(KEY, mode); } catch { /* storage blocked */ }
+  };
+  const apply = (mode, announce) => {
+    if (mode === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+    metas.forEach((m, i) => { m.content = mode === "auto" ? originals[i] : BROWSER_BAR[mode]; });
+    const next = ORDER[(ORDER.indexOf(mode) + 1) % ORDER.length];
+    const label = `Theme: ${NAME[mode]}. Switch to ${NAME[next]}.`;
+    button.dataset.mode = mode;
+    button.setAttribute("aria-label", label);
+    button.title = label;
+    if (announce && status) status.textContent = `Theme: ${NAME[mode]}`;
+  };
+
+  apply(saved(), false);
+  button.addEventListener("click", () => {
+    const next = ORDER[(ORDER.indexOf(button.dataset.mode) + 1) % ORDER.length];
+    save(next);
+    apply(next, true);
+  });
+  // Keep other open tabs in step.
+  window.addEventListener("storage", (e) => { if (e.key === KEY || e.key === null) apply(saved(), false); });
+})();

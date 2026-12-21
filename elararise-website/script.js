@@ -1,5 +1,5 @@
 // ElaraRise website interactions (plain JavaScript, no libraries)
-// Content is visible without JS; this class turns on the scroll animations.
+// The "js" class tells the stylesheet that scripts are running.
 document.documentElement.classList.add("js");
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -33,18 +33,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const open = nav.classList.toggle("open");
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  });
-
-  // Reveal on scroll
-  const revealer = new IntersectionObserver(
-    (entries) => entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("visible"); revealer.unobserve(e.target); }
-    }),
-    { threshold: 0.12 }
-  );
-  document.querySelectorAll(".reveal").forEach((el, i) => {
-    el.style.transitionDelay = (i % 3) * 80 + "ms";
-    revealer.observe(el);
   });
 
   // Demo form (Contact page): check the fields, then open the visitor's email app

@@ -126,7 +126,8 @@
         payNote.textContent = "";
         lookup.hidden = true;
         summary.hidden = false;
-        summary.querySelector("h3").focus?.();
+        const heading = summary.querySelector("h2");
+        if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus(); }
       } catch (e) {
         say(note, "err", e.code);
       } finally {

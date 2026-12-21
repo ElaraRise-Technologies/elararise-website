@@ -16,7 +16,7 @@ description: Pay an ElaraRise quote or invoice online by UPI, card or net bankin
       <div class="container contact pay-layout">
         <div class="offices">
           <div class="card reveal">
-            <h3>How it works</h3>
+            <h2>How it works</h2>
             <ol class="steps">
               <li>Enter the quote or invoice number and the email address we sent it to.</li>
               <li>Check the amount. It is the total on your quote, including GST.</li>
@@ -34,7 +34,7 @@ description: Pay an ElaraRise quote or invoice online by UPI, card or net bankin
 
         <div>
           <div class="card notice pay-closed" id="pay-closed" hidden>
-            <h3>Online payment opens soon</h3>
+            <h2>Online payment opens soon</h2>
             <p>To pay a quote now, write to <a href="mailto:{{email}}?subject=Payment">{{email}}</a> or call <a href="tel:{{phoneLink}}">{{phone}}</a> with your quote number.</p>
           </div>
 
@@ -45,7 +45,7 @@ description: Pay an ElaraRise quote or invoice online by UPI, card or net bankin
           </noscript>
 
           <form class="card form" id="pay-lookup" data-api="{{paymentsApi}}" novalidate hidden>
-            <h3>Find your quote</h3>
+            <h2>Find your quote</h2>
             <label>Quote or invoice number<input type="text" name="quoteNumber" autocomplete="off" inputmode="text" maxlength="40" required /></label>
             <label>Email address on the quote<input type="email" name="email" autocomplete="email" required /></label>
             <button type="submit" class="btn">Find quote</button>
@@ -53,7 +53,7 @@ description: Pay an ElaraRise quote or invoice online by UPI, card or net bankin
           </form>
 
           <div class="card form pay-summary" id="pay-summary" hidden>
-            <h3>Check and pay</h3>
+            <h2>Check and pay</h2>
             <dl class="facts">
               <dt>Quote</dt><dd data-field="quoteNumber"></dd>
               <dt>For</dt><dd data-field="description"></dd>

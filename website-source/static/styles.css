@@ -4,7 +4,8 @@
   --green-deep: #083a2e;
   --green-soft: #e4ede9;
   --gold: #c49a55;
-  --gold-dark: #9c7536;
+  --gold-dark: #85602a;
+  --gold-light: #dcb878;
   --gold-soft: #f4ead9;
   --cream: #faf7f0;
   --paper: #ffffff;
@@ -30,6 +31,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); color: var(--green); line-height
 h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); letter-spacing: -.01em; }
 h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 h3 { font-size: 1.25rem; }
+.contact h2 { font-size: 1.25rem; }
 p { margin: 0 0 1em; }
 .small { font-size: .88rem; color: var(--muted); }
 .container { width: min(1160px, 100% - 48px); margin-inline: auto; }
@@ -104,7 +106,7 @@ p { margin: 0 0 1em; }
 /* Page header (inner pages) */
 .page-head { padding: 80px 0 60px; background: var(--green); color: #d7e6e0; position: relative; overflow: hidden; }
 .page-head h1 { color: #fff; max-width: 20ch; }
-.page-head .eyebrow { color: var(--gold); }
+.page-head .eyebrow { color: var(--gold-light); }
 .page-head .lead { color: #d7e6e0; }
 .page-head::after {
   content: ""; position: absolute; right: -60px; bottom: -120px; width: 360px; height: 360px; border-radius: 50%;
@@ -255,7 +257,7 @@ p { margin: 0 0 1em; }
 .site-footer .sun::after { background: #fff; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 36px; padding-bottom: 34px; border-bottom: 1px solid rgba(255,255,255,.12); }
 .footer-brand p { margin: 14px 0 0; max-width: 34ch; }
-.footer-col h4 { color: var(--gold); font: 600 .78rem var(--font-head); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 14px; }
+.footer-title { color: var(--gold); font: 600 .78rem var(--font-head); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 14px; }
 .footer-col a { display: block; color: #e4eee9; text-decoration: none; padding: 3px 0; }
 .footer-col a:hover { color: var(--gold); }
 .footer-legal { padding-top: 24px; display: grid; gap: 6px; font-size: .84rem; line-height: 1.6; }
@@ -305,11 +307,8 @@ p { margin: 0 0 1em; }
 }
 .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
 
-/* Reveal on scroll (content stays visible without JS) */
-.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-.js .reveal.visible { opacity: 1; transform: none; }
+/* No fade-in on scroll: content is simply there. Only the hero sun animates once. */
 @media (prefers-reduced-motion: reduce) {
-  .js .reveal { opacity: 1; transform: none; transition: none; }
   .big-sun, .rays { animation: none; }
   html { scroll-behavior: auto; }
 }
@@ -357,7 +356,7 @@ p { margin: 0 0 1em; }
 /* ---------- Pay a quote (/pay, /pay/status) ---------- */
 .pay-summary .facts { grid-template-columns: 110px 1fr; }
 .pay-amount { font: 700 1.5rem var(--font-head); color: var(--green); }
-.pay-closed h3 { margin-top: 0; }
+.pay-closed h2 { margin-top: 0; }
 .pay-status { border-left: 6px solid var(--muted); }
 .pay-status h2 { font-size: 1.25rem; }
 .pay-status[data-state="paid"] { border-left-color: var(--green); }

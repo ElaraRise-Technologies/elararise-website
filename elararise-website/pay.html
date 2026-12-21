@@ -6,12 +6,12 @@
   <title>Pay a quote or invoice – ElaraRise</title>
   <meta name="description" content="Pay an ElaraRise quote or invoice online by UPI, card or net banking. Enter the quote number we sent you." />
   <meta name="theme-color" content="#0C4F3E" />
-  <script src="/pay.js?v=2.5-reconcile" defer></script>
+  <script src="/pay.js?v=2.7-reconcile" defer></script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,800;1,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=2.5" />
+  <link rel="stylesheet" href="/styles.css?v=2.7" />
 </head>
 <body>
   <header class="site-header">
@@ -38,7 +38,7 @@
       <div class="container contact pay-layout">
         <div class="offices">
           <div class="card reveal">
-            <h3>How it works</h3>
+            <h2>How it works</h2>
             <ol class="steps">
               <li>Enter the quote or invoice number and the email address we sent it to.</li>
               <li>Check the amount. It is the total on your quote, including GST.</li>
@@ -56,7 +56,7 @@
 
         <div>
           <div class="card notice pay-closed" id="pay-closed" hidden>
-            <h3>Online payment opens soon</h3>
+            <h2>Online payment opens soon</h2>
             <p>To pay a quote now, write to <a href="mailto:info@elararise.in?subject=Payment">info@elararise.in</a> or call <a href="tel:+918696224499">+91 86962 24499</a> with your quote number.</p>
           </div>
 
@@ -67,7 +67,7 @@
           </noscript>
 
           <form class="card form" id="pay-lookup" data-api="" novalidate hidden>
-            <h3>Find your quote</h3>
+            <h2>Find your quote</h2>
             <label>Quote or invoice number<input type="text" name="quoteNumber" autocomplete="off" inputmode="text" maxlength="40" required /></label>
             <label>Email address on the quote<input type="email" name="email" autocomplete="email" required /></label>
             <button type="submit" class="btn">Find quote</button>
@@ -75,7 +75,7 @@
           </form>
 
           <div class="card form pay-summary" id="pay-summary" hidden>
-            <h3>Check and pay</h3>
+            <h2>Check and pay</h2>
             <dl class="facts">
               <dt>Quote</dt><dd data-field="quoteNumber"></dd>
               <dt>For</dt><dd data-field="description"></dd>
@@ -100,15 +100,15 @@
           <p>Billing, payments and a second pair of eyes for shops and restaurants in India and East Africa. Built in Nellore.</p>
         </div>
         <nav class="footer-col" aria-label="Products">
-          <h4>Products</h4>
+          <p class="footer-title">Products</p>
           <a href="/pos">ElaraRise POS</a><a href="/payments">Payments</a><a href="/vision-ai">Vision AI</a><a href="/documents">Documents</a><a href="/online">ElaraRise Online</a>
         </nav>
         <nav class="footer-col" aria-label="Company">
-          <h4>Company</h4>
+          <p class="footer-title">Company</p>
           <a href="/about">About us</a><a href="/contact">Contact</a><a href="/payments#partners">For payment partners</a><a href="/pay">Pay a quote</a><a href="/grievance">Grievance redressal</a><a href="/grievance#report">Report a concern</a>
         </nav>
         <nav class="footer-col" aria-label="Policies">
-          <h4>Policies</h4>
+          <p class="footer-title">Policies</p>
           <a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/refund">Cancellation and Refunds</a><a href="/delivery">Delivery Policy</a>
         </nav>
       </div>
@@ -119,6 +119,6 @@
       </div>
     </div>
   </footer>
-  <script src="/script.js?v=2.5"></script>
+  <script src="/script.js?v=2.7"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 {
-  "version": "2.9",
+  "version": "2.10",
   "siteUrl": "https://elararise.in",
   "legalName": "ElaraRise Technologies Private Limited",
   "address": "D. No. 26-2-809, Chandra Mouli Nagar 11th Street, Vedayapalem, Nellore, Andhra Pradesh 524004, India",
@@ -14,5 +14,8 @@
   "email": "info@elararise.in",
   "tzPhone": "+255 672 450 450",
   "tzPhoneLink": "+255672450450",
-  "paymentsApi": ""
+  "paymentsApi": "",
+  "instagramUrl": "https://www.instagram.com/elararisetechnologies/",
+  "linkedinUrl": "https://in.linkedin.com/company/elararise-technologies",
+  "facebookUrl": "https://www.facebook.com/ElaraRiseTechnologies/"
 }

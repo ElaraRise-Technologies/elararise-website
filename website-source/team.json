@@ -7,6 +7,8 @@
           "name": "Shaik Nagoor",
           "role": "Director",
           "about": "An operations, development, and finance leader with over a decade of executive experience in Tanzanian quick-service and hospitality sectors. His track record spans multi-brand franchises and premium airport retail across 30+ sites. At ElaraRise, he anchors the company’s strategy, finances, customer relationships, partnerships, and vendor governance, bringing practical East African operating insight to every deployment.",
+          "expertise": "Finance leadership, business operations and corporate governance",
+          "skills": "Financial planning and budgeting, cost control, cash flow management, tax and regulatory compliance, ERP implementation",
           "qualification": "M.Com, SV University, Tirupati"
         },
         {
@@ -24,18 +26,24 @@
           "name": "C. Supraja Reddy",
           "role": "Vision AI Engineer",
           "about": "",
+          "expertise": "Computer vision and edge AI",
+          "skills": "Python, C, Java, NVIDIA Jetson, React, Spring Boot, PostgreSQL",
           "qualification": "B.Tech CSE (AI/ML) 2025, GITAM"
         },
         {
           "name": "Lakshmaiah Kolli",
           "role": "Senior Backend Developer",
           "about": "",
+          "expertise": ".NET backend and full-stack development",
+          "skills": "C#, .NET, ASP.NET Core, Blazor, REST APIs, SQL Server, PostgreSQL",
           "qualification": "B.Sc 2021, Vikrama Simhapuri University, Nellore"
         },
         {
           "name": "Farook Sayed",
           "role": "AI Specialist",
           "about": "",
+          "expertise": "AI model evaluation and systems engineering",
+          "skills": "Python, C/C++, machine learning, PLC and SCADA, industrial networking",
           "qualification": "M.S. ECE, CU Boulder (2024–2027); B.Tech EEE, JNTU Anantapur"
         }
       ]
@@ -47,6 +55,8 @@
           "name": "Shaik Afroz",
           "role": "Observer",
           "about": "Applies financial management and accounting principles to validate the accuracy of ElaraRise’s POS and financial data flows. He supports the product team in structuring reliable, audit-ready financial reporting tailored for multi-site operators.",
+          "expertise": "Business analysis and planning",
+          "skills": "Budgeting and forecasting, performance measurement, strategic planning, hardware procurement research, Microsoft Excel",
           "qualification": "Pursuing BBA (Final Year), JAIN (Deemed-to-be University), Bangalore; US CMA Candidate"
         }
       ]

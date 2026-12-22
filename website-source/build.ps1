@@ -57,6 +57,8 @@ foreach ($group in $team.groups) {
     [void]$sb.AppendLine("          <article class=""member reveal"">")
     [void]$sb.Append("            <div class=""member-body""><h4>$name</h4><p class=""role"">$(ConvertTo-Html $p.role)</p>")
     if ($p.about) { [void]$sb.Append("<p>$(ConvertTo-Html $p.about)</p>") }
+    if ($p.expertise) { [void]$sb.Append("<p class=""skill""><strong>Expertise:</strong> $(ConvertTo-Html $p.expertise)</p>") }
+    if ($p.skills) { [void]$sb.Append("<p class=""skill""><strong>Skills:</strong> $(ConvertTo-Html $p.skills)</p>") }
     if ($p.qualification) { [void]$sb.Append("<p class=""qual"">$(ConvertTo-Html $p.qualification)</p>") }
     [void]$sb.AppendLine("</div>")
     [void]$sb.AppendLine("          </article>")

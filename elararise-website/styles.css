@@ -430,3 +430,11 @@ p { margin: 0 0 1em; }
   .nav .btn { margin: 8px 24px 18px; text-align: center; }
   .theme-toggle { margin-left: auto; margin-right: 6px; }
 }
+
+/* Nine menu items: tighter spacing on wide screens, until the menu folds at 1100px */
+.nav-wrap .logo { margin-right: 24px; flex-shrink: 0; }
+@media (min-width: 1101px) {
+  .nav { gap: 16px; }
+  .nav a { white-space: nowrap; }
+  .nav a:not(.btn) { font-size: .88rem; }
+}

@@ -7,6 +7,7 @@
     { "route": "/online", "rewrite": "/online.html" },
     { "route": "/academy", "rewrite": "/academy.html" },
     { "route": "/hrm-payroll", "rewrite": "/hrm-payroll.html" },
+    { "route": "/fractional-cfo-cto", "rewrite": "/fractional-cfo-cto.html" },
     { "route": "/about", "rewrite": "/about.html" },
     { "route": "/contact", "rewrite": "/contact.html" },
     { "route": "/privacy", "rewrite": "/privacy.html" },

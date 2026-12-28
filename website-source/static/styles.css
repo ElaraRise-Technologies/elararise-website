@@ -452,3 +452,4 @@ p { margin: 0 0 1em; }
 .faq details { border-bottom: 1px solid var(--line); padding: 16px 0; }
 .faq summary { font: 600 1.05rem var(--font-head); color: var(--ink); cursor: pointer; }
 .faq details p { margin: .7em 0 0; }
+.form select { width: 100%; min-width: 0; max-width: 100%; }

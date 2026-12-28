@@ -438,3 +438,10 @@ p { margin: 0 0 1em; }
   .nav a { white-space: nowrap; }
   .nav a:not(.btn) { font-size: .88rem; }
 }
+
+/* Fractional CFO & CTO */
+.product-card-wide { grid-column: 1 / -1; }
+.techbending { font: 700 clamp(2.6rem, 7vw, 4.6rem)/1 var(--font-head); letter-spacing: .12em; color: var(--gold); margin: 6px 0 14px; }
+.btn-on-dark { color: #fff; border-color: rgba(255, 255, 255, .6); }
+.btn-on-dark:hover { color: var(--green-deep); }
+.band p a { color: #fff; }

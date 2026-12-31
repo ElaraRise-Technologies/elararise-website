@@ -9,7 +9,7 @@ Make changes **here, in `website-source`**, never in `elararise-website`. `elara
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
    ```
-   It ends with `Built version …`. If it says `PROBLEMS`, fix what it lists and build again.
+   It ends with `Site check passed`. If it says `PROBLEMS`, fix what it lists and build again.
 3. Check the site locally, then upload `elararise-website`. With GitHub, commit and push and Azure publishes by itself. See HOSTING-ON-AZURE.md.
 
 ## What to edit
@@ -20,7 +20,10 @@ Make changes **here, in `website-source`**, never in `elararise-website`. `elara
 | Build version | `site.json` → `"version"` | `"2.5"`, used in versioned asset URLs and reported by the build |
 | Add, remove or change a team member | `team.json` | See below |
 | Text of a page | `pages\<page>.html` | `pages\pos.html` for the POS page |
-| Page title and Google description | First two lines of the page file | `title:` and `description:` |
+| Page title and Google description | First lines of the page file | `title:` and `description:` |
+| Page name in Google's page trail, and product name | First lines of the page file | `name:` and, for a product, `product:` |
+| Picture shown when a link is shared | `static\share.png` | 1200 x 630 pixels, under 300 KB |
+| Date in `security.txt` | `site.json` → `"securityTxtExpires"` | Move it forward once a year, never more than a year ahead |
 | Menu or footer links | `layout.html` | Shared by every page |
 | Colours, spacing, fonts | `static\styles.css` | The dark theme colours are written twice (device setting and manual choice). Change both; the build stops if they differ |
 | Light and dark theme toggle | `layout.html`, `static\theme.js`, end of `static\script.js` | Automatic follows the device; the visitor's choice is kept in their browser only |
@@ -50,7 +53,7 @@ The About page shows the team as text only: name, role, a short "about" line and
 
 ### A new page
 
-Copy an existing page file in `pages\`, change its `title:` and `description:` lines and the content, and build. The build adds it to `sitemap.xml` for you. Add a clean address for it in `static\staticwebapp.config.json` (copy one of the `"route"` lines), and a link in `layout.html` if it belongs in the menu or footer.
+Copy an existing page file in `pages\`, change its `title:`, `description:` and `name:` lines and the content, and build. The build adds it to `sitemap.xml` for you. Add a clean address for it in `static\staticwebapp.config.json` (copy one of the `"route"` lines), and a link in `layout.html` if it belongs in the menu or footer.
 
 ## Online payment (`/pay`)
 
@@ -82,9 +85,13 @@ The build needs only PowerShell 7:
 pwsh -NoProfile -File ./build.ps1
 ```
 
+## What is checked automatically
+
+`build.ps1` runs `check.ps1` at the end, and GitHub runs it on every pull request and again before publishing. A problem stops the site going live. It looks for broken links and missing pages, missing pictures, files loaded from other websites (only Google Fonts is allowed), scripts or styles written inside a page, repeated titles, and a missing or changed security rule. It does not check links to other websites.
+
 ## Before every upload
 
-- [ ] Build finished without `PROBLEMS`.
+- [ ] Build finished with `Site check passed`.
 - [ ] Policies changed? Update the "Effective" date at the top of that policy page, and tell customers by email if the change is important.
 - [ ] No partner, bank or provider names or logos without a signed agreement and their written permission.
 - [ ] Nothing describes how the product is built (design, code, customers' names or prices), only what it does.

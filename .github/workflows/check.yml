@@ -1,0 +1,27 @@
+# Checks every pull request: the site builds, and has no broken links, missing pictures or outside files.
+name: Check website
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build from website-source and check the result
+        shell: pwsh
+        run: |
+          $out = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP "site")
+          ./website-source/build.ps1 -Out $out.FullName
+
+      - name: Check the built site in this pull request
+        shell: pwsh
+        run: ./website-source/check.ps1 -Site elararise-website

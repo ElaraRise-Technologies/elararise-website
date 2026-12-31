@@ -1,7 +1,7 @@
 # Minimal static file server for previewing the site at http://localhost:8765/
 # Serves clean addresses the same way Azure Static Web Apps will: /pos -> pos.html
 param([string]$Root = (Join-Path $PSScriptRoot "elararise-website"), [int]$Port = 8765)
-$types = @{ ".html"="text/html; charset=utf-8"; ".css"="text/css; charset=utf-8"; ".js"="application/javascript; charset=utf-8"; ".json"="application/json"; ".xml"="application/xml"; ".txt"="text/plain; charset=utf-8"; ".svg"="image/svg+xml"; ".png"="image/png"; ".jpg"="image/jpeg"; ".ico"="image/x-icon" }
+$types = @{ ".html"="text/html; charset=utf-8"; ".css"="text/css; charset=utf-8"; ".js"="application/javascript; charset=utf-8"; ".json"="application/json"; ".xml"="application/xml"; ".txt"="text/plain; charset=utf-8"; ".svg"="image/svg+xml"; ".png"="image/png"; ".jpg"="image/jpeg"; ".ico"="image/x-icon"; ".webmanifest"="application/manifest+json" }
 $rootFull = [IO.Path]::GetFullPath($Root)
 # Send the same security headers Azure will (from staticwebapp.config.json), minus the HTTPS-only ones.
 $headers = @{}

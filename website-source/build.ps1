@@ -68,6 +68,50 @@ foreach ($group in $team.groups) {
 }
 $values["team"] = $sb.ToString().TrimEnd()
 
+# 2b. Security rule for the page template, taken from staticwebapp.config.json so there is one copy to edit.
+#     GitHub Pages cannot send headers. Browsers ignore frame-ancestors in a tag, so only the header (Azure) stops framing.
+$csp = ((Read-Utf8 (Join-Path $src "static/staticwebapp.config.json")) | ConvertFrom-Json).globalHeaders."Content-Security-Policy"
+$csp = (($csp -split ';') | ForEach-Object { $_.Trim() } | Where-Object { $_ -and $_ -notmatch '^(frame-ancestors|upgrade-insecure-requests)' }) -join '; '
+$apiUri = $null
+if ($values["paymentsApi"] -and [Uri]::TryCreate($values["paymentsApi"], [UriKind]::Absolute, [ref]$apiUri)) {
+  $csp = $csp.Replace("connect-src 'self'", "connect-src 'self' " + $apiUri.GetLeftPart([UriPartial]::Authority))
+}
+$values["csp"] = $csp
+
+# 2c. Facts for search engines and shared links: address, preview picture, page trail and product name.
+function ConvertTo-Attribute($t) { (ConvertTo-Html $t).Replace('"', "&quot;") }
+function Get-Facts($meta, $path) {
+  $url = "$($site.siteUrl)$path"; $org = @{ "@id" = "$($site.siteUrl)/#organization" }
+  $t = ConvertTo-Attribute $meta["title"]; $d = ConvertTo-Attribute $meta["description"]
+  $lines = @(
+    "<link rel=""canonical"" href=""$url"" />"
+    '<meta property="og:type" content="website" />'
+    '<meta property="og:site_name" content="ElaraRise" />'
+    "<meta property=""og:title"" content=""$t"" />"
+    "<meta property=""og:description"" content=""$d"" />"
+    "<meta property=""og:url"" content=""$url"" />"
+    "<meta property=""og:image"" content=""$($site.siteUrl)/share.png"" />"
+    '<meta property="og:image:width" content="1200" />'
+    '<meta property="og:image:height" content="630" />'
+    '<meta property="og:image:alt" content="ElaraRise. Billing, payments and a second pair of eyes for your counter." />'
+    '<meta name="twitter:card" content="summary_large_image" />'
+  )
+  $graph = @()
+  if ($path -eq "/") {
+    $graph += [ordered]@{ "@type" = "WebSite"; name = "ElaraRise"; url = $url; publisher = $org }
+  } else {
+    $graph += [ordered]@{ "@type" = "BreadcrumbList"; itemListElement = @(
+      [ordered]@{ "@type" = "ListItem"; position = 1; name = "Home"; item = "$($site.siteUrl)/" }
+      [ordered]@{ "@type" = "ListItem"; position = 2; name = $meta["name"]; item = $url }) }
+  }
+  if ($meta["product"]) {
+    $graph += [ordered]@{ "@type" = "Service"; name = $meta["product"]; description = $meta["description"]; url = $url; provider = $org }
+  }
+  $json = ([ordered]@{ "@context" = "https://schema.org"; "@graph" = $graph } | ConvertTo-Json -Depth 8 -Compress).Replace("<", "\u003c")
+  $lines += "<script type=""application/ld+json"">$json</script>"
+  ($lines -join "`n  ") + "`n  "
+}
+
 # 3. Pages: pages\name.html = "title:", "description:", ---, extra head, ---, <main>.
 function Set-Values($text) {
   [regex]::Replace($text, '\{\{(\w+)\}\}', { param($m) $k = $m.Groups[1].Value; if ($values.ContainsKey($k)) { $values[$k] } else { $m.Value } })
@@ -79,12 +123,15 @@ foreach ($f in Get-ChildItem (Join-Path $src "pages") -Filter *.html) {
   if ($parts.Count -ne 3) { $problems += "$($f.Name): needs two --- lines"; continue }
   $meta = @{}
   foreach ($line in ($parts[0] -split "`n")) { if ($line -match '^\s*(\w+):\s*(.*?)\s*$') { $meta[$Matches[1]] = $Matches[2] } }
-  $page = $layout.Replace("{{title}}", $meta["title"]).Replace("{{description}}", $meta["description"]).Replace("{{head}}", $parts[1].Trim()).Replace("{{main}}", $parts[2].Trim())
+  foreach ($k in "title", "description", "name") { if (-not $meta[$k]) { $problems += "$($f.Name): needs a ${k}: line" } }
+  $path = if ($f.BaseName -eq "index") { "/" } else { "/$($f.BaseName)" }
+  $listed = $f.BaseName -ne "404" -and $meta["sitemap"] -ne "no"
+  $facts = if ($listed) { Get-Facts $meta $path } else { "" }
+  $page = $layout.Replace("{{facts}}", $facts).Replace("{{title}}", $meta["title"]).Replace("{{description}}", $meta["description"]).Replace("{{head}}", $parts[1].Trim()).Replace("{{main}}", $parts[2].Trim())
   $page = Set-Values $page
   foreach ($m in [regex]::Matches($page, '\{\{\w+\}\}')) { $problems += "$($f.Name): unknown $($m.Value)" }
   Write-Utf8 (Join-Path $Out $f.Name) $page
-  if ($f.BaseName -ne "404" -and $meta["sitemap"] -ne "no") {
-    $path = if ($f.BaseName -eq "index") { "/" } else { "/$($f.BaseName)" }
+  if ($listed) {
     $urls += "  <url><loc>$($site.siteUrl)$path</loc><lastmod>$($f.LastWriteTime.ToString('yyyy-MM-dd'))</lastmod></url>"
   }
   "page   $($f.Name)"
@@ -93,6 +140,15 @@ foreach ($f in Get-ChildItem (Join-Path $src "pages") -Filter *.html) {
 # 4. Static files and sitemap.
 Copy-Item (Join-Path $src "static\*") $Out -Recurse -Force
 Write-Utf8 (Join-Path $Out "sitemap.xml") ("<?xml version=""1.0"" encoding=""UTF-8""?>`n<urlset xmlns=""http://www.sitemaps.org/schemas/sitemap/0.9"">`n" + ($urls -join "`n") + "`n</urlset>`n")
+
+# 4b. Where to report a security weakness (RFC 9116). The date must stay in the future: check.ps1 warns a month before.
+[void][IO.Directory]::CreateDirectory((Join-Path $Out ".well-known"))
+Write-Utf8 (Join-Path $Out ".well-known/security.txt") ((@(
+  "Contact: mailto:$($site.email)"
+  "Contact: $($site.siteUrl)/grievance#report"
+  "Expires: $($site.securityTxtExpires)T00:00:00Z"
+  "Preferred-Languages: en"
+  "Canonical: $($site.siteUrl)/.well-known/security.txt") -join "`n") + "`n")
 
 # 5. Payments API (site.json "paymentsApi"): let the browser call it, and nothing else.
 #    Empty = online payment is closed and /pay shows "opens soon".
@@ -128,3 +184,8 @@ elseif (($auto.Groups["b"].Value -replace '\s+', ' ').Trim() -ne ($manual.Groups
 ""
 "Built version $($site.version) ($($values.updated)) into $Out"
 if ($problems.Count) { "PROBLEMS:"; $problems; exit 1 }
+
+# 7. Check the finished site: links, pictures, outside files, security rule. GitHub runs the same check before publishing.
+& (Join-Path $PSScriptRoot "check.ps1") -Site $Out
+if (-not $?) { exit 1 }
+exit $LASTEXITCODE

@@ -27,7 +27,14 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v7
+      # Tools are fixed to exact commits, so nobody can change what runs here. Dependabot suggests updates.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the site
+        shell: pwsh
+        run: ./website-source/check.ps1 -Site elararise-website
 
       - name: Prepare the site for GitHub Pages
         run: |
@@ -39,13 +46,14 @@ jobs:
           cp _site/pay.html _site/pay/index.html
           cp _site/pay-status.html _site/pay/status.html
           rm -f _site/staticwebapp.config.json
-          test -f _site/index.html && test -f _site/404.html && test -f _site/styles.css
+          test -f _site/index.html && test -f _site/404.html && test -f _site/styles.css && test -f _site/.well-known/security.txt
 
-      - uses: actions/configure-pages@v6
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
+          include-hidden-files: true # .well-known/security.txt
 
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

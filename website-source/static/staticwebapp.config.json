@@ -30,5 +30,5 @@
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()"
   },
-  "mimeTypes": { ".json": "application/json", ".xml": "application/xml", ".txt": "text/plain" }
+  "mimeTypes": { ".json": "application/json", ".xml": "application/xml", ".txt": "text/plain", ".webmanifest": "application/manifest+json" }
 }

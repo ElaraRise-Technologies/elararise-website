@@ -65,9 +65,49 @@ document.addEventListener("DOMContentLoaded", () => {
     <path d="M20 236l70-22 70 14 70-52 70-10 70-52 70-34" pathLength="1" class="s-mark a draw" data-s="--w:.5s;--d:1.6s"/>
     <circle cx="440" cy="80" r="10" class="s-goldl a pop" data-s="--w:1.9s"/>`, 'preserveAspectRatio="xMaxYMax slice"'));
 
-  // A sunrise on inner page headers and closing bands
-  document.querySelectorAll(".page-head, .band").forEach((s, n) => s.append(svg("er-rise er-play", "0 0 440 230",
-    `${sunFill("er-r" + n)}${rays(220, 230, 146, 196, .7)}<circle cx="220" cy="230" r="128" fill="url(#er-r${n})" class="a sunup"/>`)));
+  // Inner page headers: the sun rises on each one, and each product stands in front of it with its own drawing.
+  const row = (x, y, w, c = "s-soft", s = "") => rect(x, y, w, 6, 3, c, s);
+  const tick = (x, y, w) => `<circle cx="${x}" cy="${y}" r="20" class="s-ink a pop" data-s="--w:${w}s"/><path d="M${x - 9} ${y}l6 7 12-13" pathLength="1" class="s-tick a draw" data-s="--w:${w + .25}s"/>`;
+  const products = {
+    // A till that keeps billing under a cloud that is not connected
+    pos: () => `${rect(206, 222, 28, 38, 0, "s-deep")}${rect(160, 250, 120, 10, 4, "s-deep")}${rect(98, 76, 244, 152, 14, "s-deep")}${rect(108, 86, 224, 132, 7, "s-paper")}
+      ${[70, 92, 60].map((w, k) => rect(122, 102 + k * 22, 12, 12, 3, "s-gold a pop", `--w:${1.1 + k * .2}s`) + row(142, 105 + k * 22, w, "s-soft a wide", `--w:${1.1 + k * .2}s`)).join("")}${rect(122, 182, 112, 12, 5, "s-ink a wide", "--w:1.8s")}${tick(290, 150, 2.1)}
+      <path d="M362 52h40a17 17 0 0 0 2-34 24 24 0 0 0-46-6 20 20 0 0 0 4 40z" class="s-cloud"/>`,
+    // A camera points at a receipt, never at a person
+    vision: () => `<polygon points="98,52 112,40 292,112 176,238" class="s-beam a show" data-s="--w:1s"/><path d="M62 -40V26" class="s-pale"/>${rect(28, 24, 74, 36, 9, "s-paper")}<circle cx="94" cy="42" r="11" class="s-ink"/><circle cx="94" cy="42" r="5" class="s-goldl a pop" data-s="--w:.9s"/>
+      <path d="M182 122l9-8 9 8 9-8 9 8 9-8 9 8 9-8 9 8 9-8 9 8v138H182z" class="s-paper"/>${[60, 42, 54, 36].map((w, k) => row(196, 142 + k * 18, w)).join("")}${rect(196, 222, 58, 10, 5, "s-gold a show", "--w:1.5s")}
+      <path d="M166 120V98h22M276 98h22v22M298 226v22h-22M188 248h-22v-22" pathLength="1" class="s-frame a draw" data-s="--w:1.4s"/>${tick(312, 214, 2.1)}`,
+    // One code on a phone, one card, one bill
+    payments: () => `${rect(128, 44, 122, 230, 18, "s-deep")}${rect(136, 54, 106, 220, 10, "s-paper")}
+      ${[[150, 72], [204, 72], [150, 126]].map(([x, y]) => rect(x, y, 26, 26, 5, "s-ink") + rect(x + 8, y + 8, 10, 10, 2, "s-paper")).join("")}${[[184, 74], [184, 90], [150, 108], [168, 108], [186, 108], [206, 106], [222, 114], [186, 128], [204, 134], [220, 142], [188, 146]].map(([x, y], k) => rect(x, y, 9, 9, 2, "s-ink a pop", `--w:${(.8 + k * .06).toFixed(2)}s`)).join("")}${row(150, 172, 78)}${rect(150, 188, 56, 12, 5, "s-gold")}
+      <g class="a up" data-s="--w:1.2s">${rect(222, 158, 150, 94, 12, "s-ink s-edge")}${rect(224, 176, 146, 16, 0, "s-deep")}${rect(238, 208, 28, 20, 4, "s-goldl")}${row(284, 220, 60)}</g>${tick(350, 150, 2)}`,
+    // Papers in one place, and a clock that reminds
+    documents: () => `<g transform="rotate(-9 170 260)">${rect(118, 92, 124, 180, 8, "s-soft")}</g><g transform="rotate(7 270 260)">${rect(198, 88, 124, 184, 8, "s-goldsoft")}</g>${rect(152, 70, 136, 204, 9, "s-paper")}
+      ${rect(170, 90, 62, 10, 5, "s-ink")}${[96, 84, 98, 70].map((w, k) => row(170, 118 + k * 18, w, "s-soft a wide", `--w:${.9 + k * .15}s`)).join("")}<circle cx="190" cy="222" r="17" class="s-gold a pop" data-s="--w:1.6s"/>${row(218, 218, 46)}
+      <circle cx="298" cy="88" r="31" class="s-ink a pop" data-s="--w:1.9s"/><path d="M298 70v19l12 8" pathLength="1" class="s-tick a draw" data-s="--w:2.2s"/>`,
+    // A shop front inside a browser window
+    online: () => `${rect(84, 48, 272, 226, 14, "s-deep")}<circle cx="104" cy="64" r="4" class="s-gold"/><circle cx="118" cy="64" r="4" class="s-goldl"/>${rect(140, 59, 130, 10, 5, "s-ink")}${rect(92, 80, 256, 194, 6, "s-paper")}
+      ${rect(116, 150, 208, 124, 4, "s-soft")}${rect(132, 164, 92, 66, 5, "s-paper")}${rect(244, 164, 58, 110, 5, "s-ink")}${[0, 1, 2].map((k) => rect(142 + k * 27, 206 - k * 6, 18, 24 + k * 6, 3, "s-gold a tall", `--w:${1.3 + k * .15}s`)).join("")}
+      ${[0, 1, 2, 3, 4, 5].map((k) => `<path d="M${108 + k * 37.4} 104h37.4v44a18.7 18.7 0 0 1-37.4 0z" class="${k % 2 ? "s-goldsoft" : "s-gold"} a drop" data-s="--w:${(.6 + k * .08).toFixed(2)}s"/>`).join("")}<circle cx="290" cy="222" r="4" class="s-goldl"/>`,
+    // A month of attendance, then a payslip
+    hrm: () => `${rect(84, 68, 190, 206, 12, "s-paper")}${rect(84, 68, 190, 36, 12, "s-deep")}${rect(84, 90, 190, 14, 0, "s-deep")}${rect(118, 56, 8, 24, 4, "s-goldl")}${rect(232, 56, 8, 24, 4, "s-goldl")}
+      ${Array.from({ length: 20 }, (_, k) => rect(101 + (k % 5) * 33, 120 + Math.floor(k / 5) * 34, 23, 23, 5, [7, 13].includes(k) ? "s-goldsoft" : "s-mint a pop", [7, 13].includes(k) ? "" : `--w:${(.7 + k * .05).toFixed(2)}s`)).join("")}
+      <g class="a up" data-s="--w:1.7s">${rect(244, 138, 120, 136, 9, "s-goldsoft")}${rect(260, 156, 54, 9, 4, "s-ink")}${row(260, 180, 84, "s-gold")}${row(260, 196, 66, "s-gold")}${rect(260, 222, 88, 14, 6, "s-ink")}</g>${tick(352, 134, 2.3)}`,
+    // Leaks stop, and the line climbs
+    cfo: () => `${rect(80, 60, 280, 214, 14, "s-deep")}${rect(90, 70, 260, 204, 7, "s-paper")}${[90, 130, 170, 210].map((y) => rect(106, y + 10, 228, 2, 1, "s-soft")).join("")}
+      ${[44, 60, 52, 86, 108, 134].map((h, k) => rect(112 + k * 38, 262 - h, 24, h, 4, k === 5 ? "s-gold a tall" : "s-ink a tall", `--w:${(.6 + k * .12).toFixed(2)}s`)).join("")}
+      <path d="M124 196l38-18 38 10 38-36 38-18 38-34" pathLength="1" class="s-frame a draw" data-s="--w:1.4s;--d:1.1s"/><circle cx="314" cy="100" r="9" class="s-goldl a pop" data-s="--w:2.3s"/>`,
+    // A certificate with a seal
+    academy: () => `${rect(82, 78, 276, 196, 10, "s-paper")}${rect(94, 90, 252, 184, 5, "s-goldsoft")}${rect(100, 96, 240, 178, 3, "s-paper")}
+      ${rect(150, 118, 140, 12, 6, "s-ink a wide", "--w:.8s")}${row(166, 144, 108, "s-soft a wide", "--w:1s")}${row(120, 172, 92, "s-soft a wide", "--w:1.1s")}${row(120, 190, 74, "s-soft a wide", "--w:1.2s")}
+      <g class="a pop" data-s="--w:1.4s"><path d="M262 214v60l20-13 20 13v-60z" class="s-gold"/><circle cx="282" cy="200" r="36" class="s-gold"/><circle cx="282" cy="200" r="27" class="s-ink"/></g><path d="M270 200l9 9 16-18" pathLength="1" class="s-tick a draw" data-s="--w:1.9s"/>`,
+  };
+  document.querySelectorAll(".page-head").forEach((s, n) => {
+    const make = products[s.dataset.art];
+    s.append(svg("er-rise er-play", make ? "0 0 440 262" : "0 0 440 230", make
+      ? `${sunFill("er-r" + n)}${rays(220, 262, 182, 226, .5)}<circle cx="220" cy="262" r="164" fill="url(#er-r${n})" class="a sunup"/>${make()}`
+      : `${sunFill("er-r" + n)}${rays(220, 230, 146, 196, .7)}<circle cx="220" cy="230" r="128" fill="url(#er-r${n})" class="a sunup"/>`));
+  });
 
   // Play once when seen; play again when someone points at the picture or its card
   if (calm.matches || !("IntersectionObserver" in window)) return;

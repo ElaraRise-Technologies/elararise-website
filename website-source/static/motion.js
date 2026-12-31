@@ -4,14 +4,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const dark = matchMedia("(prefers-color-scheme: dark)");
   const theme = () => { const t = root.dataset.theme; root.classList.toggle("er-dark", t ? t === "dark" : dark.matches); };
-  theme(); dark.addEventListener("change", theme);
+  theme(); if (dark.addEventListener) dark.addEventListener("change", theme);
   new MutationObserver(theme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
 
   const svg = (cls, box, inner, extra = "") => {
     const t = document.createElement("template");
     t.innerHTML = `<svg class="${cls}" viewBox="${box}" aria-hidden="true" focusable="false" ${extra}>${inner}</svg>`;
     // Timings are set from script, not with style attributes, so a strict Content-Security-Policy can stay on.
-    t.content.querySelectorAll("[data-s]").forEach((el) => { el.style.cssText = el.dataset.s; el.removeAttribute("data-s"); });
+    t.content.querySelectorAll("[data-s]").forEach((el) => { el.dataset.s.split(";").forEach((d) => { const [k, v] = d.split(":"); if (v) el.style.setProperty(k, v); }); el.removeAttribute("data-s"); });
     return t.content.firstChild;
   };
   const rect = (x, y, w, h, r, c, s = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" class="${c}" data-s="${s}"/>`;
@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Product cards: POS keeps billing while the link is down, then catches up. Vision AI picks out one receipt, and a person decides.
-  const into = (href, make) => { const c = document.querySelector(`.product-card[href="${href}"]`); if (c) c.prepend(make()); };
+  const into = (href, make) => { const c = document.querySelector(`.product-card[href="${href}"]`); if (c) { c.prepend(make()); c.classList.add("has-art"); } };
   const frame = (s) => { const f = document.createElement("span"); f.className = "er-art er-play"; f.append(s); return f; };
   into("/pos", () => frame(svg("", "0 0 480 190", `
     <path d="M160 96H318" pathLength="1" class="s-link a draw" data-s="--w:1.5s;--d:.6s"/>
@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ${[70, 92, 60].map((w, k) => rect(122, 102 + k * 22, 12, 12, 3, "s-gold a pop", `--w:${1.1 + k * .2}s`) + row(142, 105 + k * 22, w, "s-soft a wide", `--w:${1.1 + k * .2}s`)).join("")}${rect(122, 182, 112, 12, 5, "s-ink a wide", "--w:1.8s")}${tick(290, 150, 2.1)}
       <path d="M362 52h40a17 17 0 0 0 2-34 24 24 0 0 0-46-6 20 20 0 0 0 4 40z" class="s-cloud"/>`,
     // A camera points at a receipt, never at a person
-    vision: () => `<polygon points="98,52 112,40 292,112 176,238" class="s-beam a show" data-s="--w:1s"/><path d="M62 -40V26" class="s-pale"/>${rect(28, 24, 74, 36, 9, "s-paper")}<circle cx="94" cy="42" r="11" class="s-ink"/><circle cx="94" cy="42" r="5" class="s-goldl a pop" data-s="--w:.9s"/>
+    vision: () => `<polygon points="98,52 112,40 292,112 176,238" class="s-beam a show" data-s="--w:1s"/><path d="M62 -16V26" class="s-pale"/>${rect(28, 24, 74, 36, 9, "s-paper")}<circle cx="94" cy="42" r="11" class="s-ink"/><circle cx="94" cy="42" r="5" class="s-goldl a pop" data-s="--w:.9s"/>
       <path d="M182 122l9-8 9 8 9-8 9 8 9-8 9 8 9-8 9 8 9-8 9 8v138H182z" class="s-paper"/>${[60, 42, 54, 36].map((w, k) => row(196, 142 + k * 18, w)).join("")}${rect(196, 222, 58, 10, 5, "s-gold a show", "--w:1.5s")}
       <path d="M166 120V98h22M276 98h22v22M298 226v22h-22M188 248h-22v-22" pathLength="1" class="s-frame a draw" data-s="--w:1.4s"/>${tick(312, 214, 2.1)}`,
     // One code on a phone, one card, one bill
@@ -109,15 +109,18 @@ document.addEventListener("DOMContentLoaded", () => {
       : `${sunFill("er-r" + n)}${rays(220, 230, 146, 196, .7)}<circle cx="220" cy="230" r="128" fill="url(#er-r${n})" class="a sunup"/>`));
   });
 
+  root.classList.add("er-drawn");
+
   // Play once when seen; play again when someone points at the picture or its card
-  if (calm.matches || !("IntersectionObserver" in window)) return;
-  const see = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); see.unobserve(e.target); } }), { threshold: .3 });
+  if (calm.matches) return;
+  if (!("IntersectionObserver" in window)) { document.querySelectorAll(".er-play").forEach((el) => el.classList.add("in")); return; }
+  const ready = new Map();      // when each drawing may play again
+  const see = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); ready.set(e.target, Date.now() + 5000); see.unobserve(e.target); } }), { threshold: .3 });
   document.querySelectorAll(".er-play").forEach((el) => {
     see.observe(el);
-    let done = 0;
     (el.closest(".product-card") || el).addEventListener("pointerenter", (ev) => {
-      if (ev.pointerType !== "mouse" || !el.classList.contains("in") || Date.now() < done) return;
-      done = Date.now() + 5000; el.classList.remove("in");
+      if (ev.pointerType !== "mouse" || !el.classList.contains("in") || Date.now() < ready.get(el) || !el.getAnimations) return;
+      ready.set(el, Date.now() + 5000); el.classList.remove("in");
       el.getAnimations({ subtree: true }).forEach((a) => { a.currentTime = 0; });
       requestAnimationFrame(() => el.classList.add("in"));
     });
